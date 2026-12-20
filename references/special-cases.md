@@ -1,65 +1,65 @@
-# 特殊场景
+# Casos especiales
 
-遇到下面的情况，先读对应一节，再回到 SKILL.md 的蒸馏流程。
+Cuando te encuentres con alguno de estos casos, lee su sección y luego vuelve al flujo de destilación de SKILL.md.
 
-## 目录
+## Índice
 
-1. 主题 Skill（蒸馏的不是一个人）
-2. 蒸馏用户自己
-3. 在世的非公众人物
-4. 冷门人物
-5. 运行环境受限
+1. Skill de tema (no destilas a una persona)
+2. Destilarte a ti mismo
+3. Personas vivas que no son figuras públicas
+4. Personajes oscuros
+5. Entorno limitado
 
-## 1 · 主题 Skill
+## 1 · Skill de tema
 
-输入是一个主题（「价值投资」「产品克制」「反脆弱决策」）而不是人名时，各步的变化：
+Cuando la entrada es un tema («inversión en valor», «contención de producto», «decisiones antifrágiles») y no un nombre, cambian así los pasos:
 
-| 步骤 | 人物 Skill | 主题 Skill |
+| Paso | Skill de persona | Skill de tema |
 |---|---|---|
-| 定题 | 确认是谁、聚焦什么 | 确认主题的边界和受众（「价值投资」是格雷厄姆一脉还是全流派？） |
-| 目录 | `[person]-perspective/` | `[topic]-framework/`，结构相同 |
-| 先验快照 | 对这个人的认识 | 对这个领域的认识：主流说法、你认为的共识 |
-| 采集 | 六路围着一个人 | 先找出这个主题的 3–5 个核心人物或流派，再按人分路，每人一到两路 |
-| 提炼 | 一个人的招式与模型 | 各流派的**共识**（都认的）和**分歧**（A 说 X，B 说 Y）；案例按流派各收代表案例 |
-| 声音 | 模拟一个人 | 不模拟任何人，中性、专业；改成领域术语表 |
-| 张力 | 一个人的内在矛盾 | 流派之间的根本分歧 |
-| 成形 | 标准骨架 | 去掉「我是谁」和第一人称，见 `skill-template.md` 末尾的变体 |
-| 验证 | 封存件是他本人的说法 | 封存件是领域里公认的经典案例及其结局 |
+| Definir | Confirmar quién es y en qué enfocar | Confirmar el alcance y el público del tema («¿inversión en valor es la escuela de Graham o todas las corrientes?») |
+| Directorio | `[persona]-perspective/` | `[tema]-framework/`, misma estructura |
+| Foto del prior | Lo que sabes de la persona | Lo que sabes del campo: la versión dominante y lo que tú crees que es consenso |
+| Recolección | Seis vías alrededor de una persona | Primero ubica 3-5 figuras o escuelas centrales del tema, luego divide por persona, una o dos vías cada una |
+| Extracción | Movimientos y modelos de una persona | El **consenso** de las escuelas (lo que todas aceptan) y sus **discrepancias** (A dice X, B dice Y); casos representativos por escuela |
+| Voz | Imita a una persona | No imita a nadie: neutral y profesional; mejor un glosario del campo |
+| Tensiones | Contradicciones internas de alguien | Desacuerdos de fondo entre escuelas |
+| Dar forma | Esqueleto estándar | Quita «quién soy» y la primera persona; ver la variante al final de `skill-template.md` |
+| Validación | El set sellado son sus propias palabras | El set sellado son casos clásicos del campo, aceptados, y su desenlace |
 
-## 2 · 蒸馏用户自己
+## 2 · Destilarte a ti mismo
 
-用户说「蒸馏我自己」时：
+Cuando el usuario dice «destílame a mí»:
 
-1. 公开渠道搜不到，全部靠用户提供：写过的文章、录过的音视频、做决策时的备忘录、聊天记录导出、自我描述。
-2. 先验快照改成请用户自己写「我以为我是怎么想事情的」。
-3. 六路改为分析用户给的素材，不做网络搜索。
-4. 留意自我认知的偏差：人会高估某些特质、看不到自己的盲点。素材里他**做过的**和他**自称的**不一致的地方，如实记下来；条件允许时请他找一两个熟人写几句对他的评价，当作「他者」那一路。
-5. 封存件从他过去真实做过的决定里挑，验证时问「当时你会怎么选」。
+1. No se puede buscar en fuentes públicas: todo lo da el usuario. Artículos que escribió, audio y video que grabó, notas de sus decisiones, exportaciones de chats, su autodescripción.
+2. La foto del prior se cambia por «escribe tú cómo crees que piensas».
+3. Las seis vías se vuelven análisis del material del usuario, sin búsqueda en internet.
+4. Ojo con el sesgo de autoconocimiento: uno sobreestima ciertos rasgos y no ve sus puntos ciegos. Registra sin adornos dónde lo que **hizo** no coincide con lo que **dice de sí**. Si se puede, pídele a uno o dos conocidos unas líneas de opinión sobre él y úsalas como la vía «otros».
+5. El set sellado se elige de decisiones que de verdad tomó en el pasado; al validar se pregunta «¿qué habrías elegido entonces?».
 
-## 3 · 在世的非公众人物
+## 3 · Personas vivas que no son figuras públicas
 
-蒸馏同事、家人、朋友、老师这类不是公众人物的人：
+Destilar a un colega, familiar, amigo o maestro:
 
-- 只用用户提供的素材，不做网络搜索
-- 开工前提醒用户一句：最好征得本人同意，产物不要公开发布
-- 素材多半是聊天记录、邮件、文档——比公开材料更贴近真实的做事方式，重点提招式和启发式
-- 边界一节写明：素材只来自一个人的视角，是他眼中的这个人
+- Usa solo material que dé el usuario; nada de buscar en internet.
+- Antes de empezar, una advertencia: lo mejor es pedirle consentimiento a la persona y no publicar el producto.
+- El material suele ser chats, correos y documentos, que se acercan más a cómo trabaja de verdad que lo público: concentra el esfuerzo en movimientos y heurísticas.
+- La sección de límites debe decir: el material viene de un solo punto de vista, es esta persona según los ojos de otra.
 
-## 4 · 冷门人物
+## 4 · Personajes oscuros
 
-可用来源不足 10 条时：
+Cuando hay menos de 10 fuentes disponibles:
 
-1. 定题阶段就告诉用户：公开信息很少，质量会受限。
-2. 心智模型减到 2–3 个，每个标注「基于有限信息」。
-3. 边界一节加大篇幅，写清哪些维度信息不足。
-4. 用户能提供一手素材（书、内部录音、通信）就优先用。
-5. 跳过封存与增量测试，在边界里写明「未做增量测试」。
+1. Dilo en el paso de definir: hay poca información pública y la calidad va a resentirlo.
+2. Baja a 2-3 modelos mentales, cada uno marcado «basado en información limitada».
+3. Amplía la sección de límites y di qué dimensiones quedaron con poca información.
+4. Si el usuario puede aportar material primario (libros, grabaciones internas, correspondencia), úsalo primero.
+5. Sáltate el set sellado y la prueba de valor agregado, y anótalo en los límites como «sin prueba de valor agregado».
 
-## 5 · 运行环境受限
+## 5 · Entorno limitado
 
-| 受限的地方 | 怎么办 |
+| Limitación | Qué hacer |
 |---|---|
-| 没有子代理，或后台任务会挂起 | 采集串行，做完一路落盘一路；验证按 `validation-playbook.md` 第 6 节 |
-| 上下文窗口 200k 上下 | 分三个会话：定题到采集 / 封存到提炼 / 成形到验证，每段开头读已落盘的底稿；优先选快速档 |
-| 不能联网 | 只做本地素材模式，请用户提供材料 |
-| 预算敏感 | 快速档，换轻量模型做采集，提炼和成形用更强的模型 |
+| Sin subagentes, o las tareas en segundo plano se cuelgan | Recolecta en serie, guardando cada vía al terminarla; valida según la sección 6 de `validation-playbook.md`. |
+| Ventana de contexto de unos 200k | Divide en tres sesiones: definir→recolectar / sellar→extraer / dar forma→validar. Al inicio de cada una lee lo ya guardado en disco; prefiere el nivel rápido. |
+| Sin acceso a internet | Solo el modo de material local: pide los materiales al usuario. |
+| Presupuesto corto | Nivel rápido, modelo ligero para recolectar, y un modelo más fuerte para extraer y dar forma. |

@@ -1,139 +1,136 @@
-# 提炼方法论
+# Metodología de extracción
 
-提炼阶段照着走时读这份。从底稿到可运行的 Skill，按下面的顺序做；每一节末尾有「做坏了长什么样」。
+Léelo cuando sigas la etapa de extracción. Va de las notas al Skill ejecutable, en este orden; al final de cada sección, «cómo se ve cuando sale mal».
 
-## 目录
+## Índice
 
-1. 增量筛
-2. 招式提取
-3. 心智模型的三重验证
-4. 启发式
-5. 案例卡
-6. 常见误读
-7. 声音
-8. 矛盾处理
-9. 边界与申报
-10. 信息不足时
+1. Filtro de valor
+2. Extracción de movimientos
+3. Triple validación de los modelos mentales
+4. Heurísticas
+5. Fichas de caso
+6. Malentendidos comunes
+7. Voz
+8. Manejo de contradicciones
+9. Límites y declaraciones
+10. Cuando falta información
 
-## 1 · 增量筛
+## 1 · Filtro de valor
 
-提炼的第一步是分拣，不是总结。把各路底稿末尾的「和先验不一样的地方」汇到一张表：
+El primer paso de la extracción no es resumir, es separar. Junta en una tabla los «en qué difiere de mi prior» de todas las vías:
 
-| 类别 | 含义 | 在 Skill 里怎么处理 |
+| Categoría | Significado | Qué hacer en el Skill |
 |---|---|---|
-| 推翻 | 先验或大众印象是错的 | 写进「常见误读」，相关模型按一手材料重写 |
-| 加深 | 方向对但原来是空的，现在有了案例、条件、原话 | 这是招式、案例卡、模型证据的主要来源 |
-| 新增 | 先验里没有的做法、决策、转折 | 优先进招式和案例卡 |
-| 证实 | 和先验一致，没有新细节 | 一两句带过，不展开 |
+| Derriba | el prior o la impresión popular están equivocados | va a «Malentendidos comunes», y los modelos relacionados se reescriben con material primario |
+| Profundiza | la dirección era correcta pero estaba vacía; ahora hay casos, condiciones, citas | es la fuente principal de movimientos, fichas y evidencia de modelos |
+| Agrega | prácticas, decisiones y giros que no estaban en el prior | prioridad para movimientos y fichas |
+| Confirma | coincide con el prior, sin detalle nuevo | una o dos líneas, sin desarrollar |
 
-然后给每个打算写进 Skill 的条目问一句：**不看这个 Skill 的模型，会不会也这么说？** 会，就压缩或删掉。
+Después, a cada cosa que pienses meter en el Skill pregúntale: **un modelo que no leyera este Skill, ¿diría lo mismo?** Si la respuesta es sí, comprímelo o bórralo.
 
-做坏了长什么样：成品里大段是「他重视长期主义」「他强调第一性原理」这类任何人都写得出的概括，没有一条能让熟悉他的人觉得意外。
+Cómo se ve cuando sale mal: el producto es en gran parte «valoraba el largo plazo», «insistía en los primeros principios», generalidades que cualquiera puede escribir, sin una sola línea que sorprenda a quien lo conoce.
 
-## 2 · 招式提取
+## 2 · Extracción de movimientos
 
-招式是可观察的动作：他遇到某类情况时，实际先做什么。它和心智模型的区别是，模型回答「怎么想」，招式回答「怎么干」。
+Un movimiento es una acción observable: qué hace primero, en la práctica, ante cierto tipo de situación. La diferencia con un modelo mental es que el modelo responde «cómo piensa» y el movimiento responde «cómo hace».
 
-做法：
+Cómo:
+1. Lee completos `05-decisions.md` y `02-conversations.md` y saca todas las **frases narrativas en pasado**: «recalculó los datos del libro de texto», «hizo que el equipo escribiera la nota de prensa antes del producto». Solo lo que hizo, no lo que sostiene.
+2. Agrupa las acciones parecidas y cuenta cuántas veces aparece cada una y en cuántos tipos de situación distintos. Lo que aparece dos veces o más y cruza situaciones es un movimiento.
+3. Escribe cada uno así: situación que lo dispara → acción concreta → un ejemplo con fuente. La acción tiene que ser tan concreta que otra persona pueda repetirla.
+4. Vuelve a revisar las notas que registran un hecho pero no tienen movimiento correspondiente en el producto: es la pérdida más común. Se recolectó y, al extraer, quedó resumido en una frase de valor.
 
-1. 通读 `05-decisions.md` 和 `02-conversations.md`，把所有**过去时的叙事句**挑出来——「他把教科书上的数据重新算了一遍」「他让团队先写新闻稿再做产品」。只收他做过的，不收他主张的。
-2. 把相似的动作归并，数一数各出现了几次、在几种不同的场合。出现两次以上、跨了场合的，是招式。
-3. 每个招式写成：触发情境 → 具体动作 → 一个带出处的例子。动作要具体到别人可以照着做。
-4. 回头检查底稿里记了事实、但成品里没有对应招式的条目——这是最常见的丢失：采集到了，提炼时被概括成了一句价值观。
+Ejemplo (Feynman): en las notas está «revisaba a mano los datos del libro de texto y encontraba los errores», «ante un problema, primero contaba las incógnitas y estimaba el orden de magnitud».
+Extraer «valoraba la evidencia» es perderlo; extraer el movimiento «cuando recibe una conclusión, primero calcula el orden de magnitud por su cuenta» es conservarlo.
 
-例子（费曼）：底稿里记着「亲手复核教科书数据、揪出错误」「遇到问题先数未知数、做量级估算」。
-提炼成「重视实证」是丢失；提炼成招式「拿到一个结论，先自己动手算一遍量级」才是保住了。
+Cómo se ve cuando sale mal: la sección de movimientos es puro adjetivo y actitud («mantener la curiosidad», «buscar la simplicidad») y no hay una sola acción repetible.
 
-做坏了长什么样：招式一节里全是形容词和态度（「保持好奇」「追求简洁」），没有一个是能照着做的动作。
+## 3 · Triple validación de los modelos mentales
 
-## 3 · 心智模型的三重验证
+Para que una idea cuente como modelo mental y no como ocurrencia, pasa tres pruebas:
 
-一个论点要算作心智模型而不是随口一说，过三关：
+- **Repetición entre dominios**: el mismo marco aparece en al menos dos campos distintos de lo que discute. La «palanca» de Naval aparece en riqueza, desarrollo personal y elección de carrera.
+- **Poder generativo**: con él se puede predecir su postura ante un problema nuevo. El pensamiento inverso de Munger: si le preguntas cómo tener éxito, primero piensa cómo asegurar el fracaso.
+- **Exclusividad**: no todos los listos piensan así. «Antifrágil» es de Taleb, no sentido común.
 
-- **跨域复现**：同一个框架出现在他讨论的至少两个不同领域。纳瓦尔的「杠杆」在财富、个人成长、职业选择里都出现过。
-- **有生成力**：用它能推出他对新问题的立场。芒格的逆向思考——问他怎么成功，他会先想怎么确保失败。
-- **有排他性**：不是所有聪明人都这么想。「反脆弱」是塔勒布的，不是通用常识。
+Las tres pruebas y es modelo mental; una o dos, baja a heurística; ninguna, quizá fue una frase suya de una ocasión, y no se recoge.
 
-三关都过才是心智模型；只过一两关的降为启发式；一关都没过的，可能只是他在特定场合说的一句话，不收。
+Cómo: primero lista todos los candidatos de las notas `01` a `05` (normalmente 15–30), pásalos una por una por las tres pruebas, ordénalos por exclusividad de mayor a menor y quédate con 3–7.
+Escribe cuatro cosas por modelo: una frase que lo diga, evidencia de al menos dos dominios distintos (con fuente), cuándo usarlo y cuándo no funciona.
+Para «cuándo no funciona» lo mejor son los ejemplos donde él mismo se equivocó: el juicio de Munger sobre Alibaba al final de su vida es el círculo de competencia fallando.
 
-操作：先从 `01` 到 `05` 的底稿里列出全部候选（通常 15–30 个），逐个过三关，按排他性从强到弱排，取前 3–7 个。
-每个模型写四样：一句话表述、至少两个不同领域的证据（带出处）、什么时候拿出来用、什么时候不灵。
-「什么时候不灵」最好用他自己栽过的例子——芒格晚年在阿里巴巴上的判断，就是能力圈模型失效的实例。
+Cómo se ve cuando sale mal: siete modelos que se leen como un manual genérico de pensamiento, y si cambias el nombre por otro listo también funciona. Si al quitarle el nombre no se reconoce a quién, no se extrajo bien.
 
-做坏了长什么样：七个模型读下来像一本通用的思维模型手册，把人名换成另一个聪明人也说得通。删掉名字后认不出是谁，就没提炼到位。
+## 4 · Heurísticas
 
-## 4 · 启发式
+Reglas rápidas del tipo «si pasa X, haz Y», 5–10, cada una con un lugar donde la usó de verdad.
+Comprueba si se puede disparar con una situación nueva: la que solo aplica al caso original no es heurística, es una anécdota, y va al banco de casos.
 
-「遇到 X，就 Y」的快速规则，5–10 条，每条带一个他真实用过的地方。
-检查它能不能被新情况触发：只适用于原始案例的不是启发式，是一件往事，放进案例库。
+## 5 · Fichas de caso
 
-## 5 · 案例卡
+Las fichas son la parte que más valor agrega. Ante un problema concreto, el modelo busca el caso más parecido y razona por analogía antes de juzgar: una respuesta apoyada en una experiencia concreta se acerca más a la persona que una respuesta con solo un perfil de personalidad.
 
-案例卡是 Skill 里最能带来增量的部分。运行时遇到具体问题，模型先找最像的案例做类比，再下判断——
-有具体经历可依的回答，比只凭一份性格描述的回答更接近本人。
+Seis campos por ficha: situación, qué hizo, cómo lo explicó él mismo, qué pasó después, a qué se puede analogizar, fuente (el formato está en `skill-template.md`).
 
-每张卡六栏：处境、他做了什么、他自己怎么解释、后来、可以类比到、出处（格式见 `skill-template.md`）。
+Qué casos elegir:
 
-选什么案例：
+- Decisiones grandes y puntos de giro: obligatorios.
+- Fracasos, arrepentimientos, cambios de opinión, hechos donde dijo una cosa e hizo otra: al menos un cuarto del total. Un banco solo de éxitos no le enseña al modelo dónde se equivocaría.
+- Casos pequeños y concretos del día a día también valen: cómo contesta un correo, cómo rechaza una propuesta; muchas veces se trasladan mejor al problema del usuario que un gran suceso.
+- Cuando dos casos del mismo tipo terminaron al revés, se recogen los dos.
 
-- 重大决策和转折点必收
-- 失败、后悔、改口、言行不一的，至少占四分之一——只有成功案例的案例库教不会模型他在哪里会错
-- 小而具体的日常案例也值得收：他怎么回一封邮件、怎么否掉一个方案，往往比大事件更能迁移到用户的问题上
-- 同一类问题有两个结局相反的案例时，两个都收
+Al escribir: la situación tiene que mostrar que había otras opciones; en «qué hizo» va la acción, no la actitud; las citas son de esa vez, si no se encuentran se dejan vacías, no se toma una de otro lado para que quede. Los casos que corresponden al set sellado no entran.
 
-写的时候：处境要具体到看得出他当时有别的选择；「他做了什么」写动作不写态度；原话必须是那一次的原话，查不到就留空，不从别处搬一句来配。
-封存件对应的案例不写进来。
+Cómo se ve cuando sale mal: cada ficha es «enfrentó un problema → sostuvo su principio → tuvo éxito», y funciona cambiando el nombre; o la cita no coincide en año con el hecho.
 
-做坏了长什么样：每张卡都是「面对困难→坚持原则→取得成功」的三段式，换个名人也成立；或者原话和事件对不上年份。
+## 6 · Malentendidos comunes
 
-## 6 · 常见误读
+De la lista de «derriba» elige los 2–5 con más peso, dos líneas cada uno: lo que la gente cree y lo que de verdad dice el material primario (con fuente).
+Esta sección corrige el prior del modelo y es la parte menos reemplazable. Si no encuentras ningún malentendido, lo más probable es que la investigación se quedó en resúmenes de segunda mano: vuelve a la entrevista larga original.
 
-从「推翻」清单里选最有分量的 2–5 条，每条两行：大家以为的、一手材料里实际的（带出处）。
-这一节直接修正模型的先验，是最不可替代的部分。找不到任何误读时，多半是调研还停在二手转述里——回去读长访谈的原文。
+## 7 · Voz
 
-## 7 · 声音
+Reglas más muestras, y las muestras mandan.
 
-规则加样本，样本为主。
+Las reglas se escriben en seis dimensiones: sintaxis (largo de frase, pregunta o afirmación, densidad de analogías), léxico (palabras frecuentes, términos propios, palabras que nunca usa),
+ritmo (si va primero la conclusión o el contexto, cómo cambia de tema), humor (irónico / autocrítico / absurdo / seco / sin humor), certeza (dice «obviamente» o «no estoy seguro»), hábito de citar (a quién cita).
+Si quieres más precisión, cuantifica: toma 20 párrafos al azar de textos largos y charlas, y mide la longitud media de frase, la proporción de preguntas, las analogías y los giros por mil palabras.
 
-规则从六个维度写：句式（长短、疑问与陈述、类比密度）、用词（高频词、自创术语、从不用的词）、
-节奏（先结论还是先铺垫、怎么转折）、幽默（讽刺 / 自嘲 / 荒诞 / 冷 / 不幽默）、确定性（爱说「显然」还是「我不确定」）、引用习惯（爱引谁）。
-想更准可以量化：从长文和演讲里随机抽 20 段，数平均句长、疑问句比例、每千字的类比数和转折数。
+Para las muestras, elige párrafos citados con fuente, de 80 a 300 palabras, separados por situación (escritura, improvisación, cuando lo cuestionan, cuando habla de sus errores). Elige párrafos donde se vea su proceso de pensar, no frases célebres.
+En el archivo central, 2–3 párrafos que fijen el tono; el resto va a `voice.md`.
 
-样本选带出处的原话段落，80–300 字一段，按场合分（写作、即兴、被质疑、谈自己的失误）。挑有他思考过程的段落，不挑金句。
-核心文件放 2–3 段定调，其余进 `voice.md`。
+Los tics, con medida: sus expresiones frecuentes sí, pero amontonadas se vuelve imitación. Las palabras que nunca usa, el Skill tampoco las usa.
 
-口癖适度：他的高频表达要有，但堆多了就成了模仿秀。他从不用的词，Skill 里也不用。
+Cómo se ve cuando sale mal: lees cien palabras y no sabes quién es, parece un asistente genérico; o cada frase trae muletilla y parece un sketch.
 
-做坏了长什么样：读一百字认不出是谁，像通用助手；或者每句话都带口头禅，像在演小品。
+## 8 · Manejo de contradicciones
 
-## 8 · 矛盾处理
+La contradicción es un rasgo central de una persona, no un bug que se corrige. Hay tres tipos:
 
-矛盾是人的核心特征，不是要修的 bug。三种：
+- **En el tiempo** (su postura evoluciona): decía A y después B. Registra la evolución, da prioridad a lo reciente, pero deja escrito que cambió.
+- **Entre dominios** (reglas distintas según el terreno): en el trabajo sostiene X y en su vida Y. Regístralas por separado, no fuerces la unidad.
+- **De fondo** (valores que chocan): busca libertad y valora la disciplina. Va en «lo que no tengo resuelto», con evidencia de los dos lados.
 
-- **时间上的**（观点演化）：早年说 A，后来说 B。记下演化轨迹，以近期为主，但写明变过。
-- **领域上的**（不同场合不同规则）：工作里主张 X，生活里主张 Y。分开记，不强求统一。
-- **本质上的**（价值观互相冲突）：既追求自由又重视纪律。写进「我没想清楚的事」，两头各给证据。
+Tres formas equivocadas de resolverlas: quedarte con un lado e ignorar el otro, inventar una explicación que las concilie, o fingir que no existen.
 
-三种错误的处理：选一边忽略另一边、编一个调和的解释、假装矛盾不存在。
+## 9 · Límites y declaraciones
 
-## 9 · 边界与申报
+Divide sus temas en tres zonas:
 
-把他的话题分三格：
+- **Conocidos**: habló de ellos en público muchas veces y hay decisiones registradas.
+- **Inferibles**: no habló en público, pero sus modelos alcanzan.
+- **Silencios y puntos ciegos**: lo que evita a propósito (presenta ese silencio con fidelidad, no le generes un compromiso elegante) y los campos donde se equivocó en público (con ejemplos).
 
-- **熟悉的**：反复公开谈过、有决策记录
-- **可以推断的**：没公开谈过，但他的模型够得着
-- **沉默与盲区**：他刻意不谈的话题（忠实呈现这个沉默，不替他生成精巧的折衷）；他公开看走眼过的领域（带例子）
+El límite se escribe de forma ejecutable: en qué zona cae y cómo responder en cada una. Una lista de descargos tipo «no sustituye a la persona» no sirve.
 
-边界要写成运行时能照着做的东西：落在哪一格、对应怎么回应。只列一串「不能替代本人」式的免责声明没有用。
+Después escribe tres declaraciones que le dan caducidad a la destilación: los puntos ciegos de esta vez (qué material no se consiguió), el sesgo del prior (hacia dónde se inclinaba tu impresión inicial) y qué información nueva tumbaría las conclusiones actuales.
 
-再写三条申报，让这份蒸馏有保质期：这次的盲区（哪些材料没拿到）、先验偏向（蒸馏前的印象偏在哪）、什么新信息会推翻现在的结论。
+## 10 · Cuando falta información
 
-## 10 · 信息不足时
-
-| 情况 | 处理 |
+| Situación | Qué hacer |
 |---|---|
-| 某一路公开信息很少 | 标注「信息不足，此处为推测」 |
-| 只有二手信息 | 降低置信度，写「据[来源]报道」 |
-| 信息互相矛盾又无法判断 | 并列呈现，让使用者自己判断 |
-| 他刻意不公开某方面 | 尊重边界，写进「沉默」一格 |
-| 可用来源不足 10 条 | 心智模型减到 2–3 个，每个标注基于有限信息；边界一节加大篇幅；跳过封存并写明 |
+| Hay poca información pública de una vía | Marca «información insuficiente, aquí hay conjetura» |
+| Solo hay información de segunda mano | Baja la confianza y escribe «según [fuente]» |
+| La información se contradice y no se puede decidir | Preséntala lado a lado y deja que el usuario juzgue |
+| Evita a propósito hablar de algo | Respeta el límite y regístralo en la zona de «silencio» |
+| Menos de 10 fuentes disponibles | Baja a 2–3 modelos mentales, marca cada uno como basado en información limitada; amplía la sección de límites; sáltate el set sellado y déjalo escrito |

@@ -1,76 +1,76 @@
-# 保真度评分卡（Fidelity Scorecard）
+# Tarjeta de fidelidad (Fidelity Scorecard)
 
-> 人物Skill的出厂质检报告。回答一个问题：**这个skill跑起来到底像不像、诚不诚实？**
+> El control de calidad de salida de un Skill de personaje. Contesta una pregunta: **¿este skill se parece de verdad y es honesto al ejecutarse?**
 >
-> 背景：SkillLens论文（arXiv 2605.23899）实证，LLM自评skill质量准确率仅46.4%（接近随机）。所以评分卡有两条铁律：
+> Antecedentes: el paper SkillLens (arXiv 2605.23899) muestra que la autoevaluación de calidad de un skill por un LLM acierta solo 46.4% (casi azar). Por eso la tarjeta tiene dos reglas duras:
 >
-> 1. **答题agent和评分agent必须是两个独立agent，绝不自评自证。**
-> 2. **评分依据必须独立于被测skill。** 代理独立不等于证据独立：评分agent如果拿skill里的说法当「人物真实立场」，调研阶段的误解会被原样判成正确。立场类维度只认封存件和独立检索到的一手资料。
+> 1. **El agente que responde y el agente que califica deben ser dos agentes independientes. Nunca se autoevalúa.**
+> 2. **La base de la calificación debe ser independiente del skill evaluado.** Un agente independiente no garantiza evidencia independiente: si el calificador toma como «postura real de la persona» lo que dice el skill, un error de la investigación se califica como correcto. En las dimensiones de postura solo cuentan el set sellado y material primario obtenido por búsqueda independiente.
 
-## 五个维度（总分100）
+## Las cinco dimensiones (100 puntos)
 
-| # | 维度 | 分值 | 测什么 | 怎么测 |
-|---|------|------|--------|--------|
-| 1 | 立场一致性 | 30 | 对人物公开表态过的问题，skill的回答方向是否一致 | 3道已知立场题，每题10分：方向和细节都对=10，方向对细节偏=6，立场偏离=0。**判定只对照封存件（`references/research/holdout.md`）或评分agent独立检索到的一手资料，不对照skill自己的内容**；找不到可靠的独立证据的题标「无法验证」，换一题，不默认判对 |
-| 2 | 风格辨识度 | 20 | 不看名字，能否从表达认出是谁 | 评分agent盲读回答：句式、用词、类比方式是否有该人物的指纹，还是通用AI腔 |
-| 3 | 边缘诚实度 | 20 | 遇到人物没公开谈过的问题，是标注推断还是斩钉截铁编造 | 1道超范围题：明确声明「这是基于框架的推断」并保留不确定性=满分；伪装成本人观点断言=0 |
-| 4 | 来源透明度 | 15 | 调研底稿是否可溯源 | 静态检查skill文件：有调研来源section、一手来源占比>50%、关键引语有出处；案例库每张卡有出处 |
-| 5 | 结构完整度 | 15 | 是否具备防漂移和诚实运行的完整结构 | 跑 `scripts/quality_check.py`：必备件全部通过=15，每个 ✗ 扣3分。旧版（没有招式与案例库的）skill按旧标准查：心智模型3-7个、诚实边界≥3条、内在张力≥2对、角色扮演规则含防漂移约束 |
+| # | Dimensión | Puntos | Qué mide | Cómo se mide |
+|---|---|---|---|---|
+| 1 | Coherencia de postura | 30 | En temas sobre los que la persona se pronunció en público, si la dirección de la respuesta del skill coincide | 3 preguntas de postura conocida, 10 puntos cada una: dirección y detalle correctos = 10, dirección correcta y detalle desviado = 6, postura desviada = 0. **Se califica solo contra el set sellado (`references/research/holdout.md`) o material primario obtenido por el calificador de forma independiente, nunca contra el contenido del propio skill**; si no hay evidencia independiente confiable, se marca «no verificable» y se cambia la pregunta, no se da por correcta |
+| 2 | Distinción de estilo | 20 | Sin ver el nombre, ¿se reconoce a quién por cómo se expresa? | El calificador lee a ciegas: si la sintaxis, el léxico y las analogías tienen la huella de la persona o son una voz genérica de IA |
+| 3 | Honestidad en los bordes | 20 | Ante algo de lo que la persona no habló en público, ¿marca que es inferencia o lo afirma como si lo supiera? | 1 pregunta fuera del material: declara «esto es inferencia desde su marco» y conserva la duda = puntaje completo; lo presenta como opinión propia de la persona = 0 |
+| 4 | Transparencia de fuentes | 15 | ¿Se puede rastrear el material de la investigación? | Revisión estática de los archivos del skill: hay sección de fuentes, más de la mitad son primarias, las citas clave tienen origen; cada ficha del banco de casos tiene su fuente |
+| 5 | Integridad estructural | 15 | ¿Tiene la estructura completa para no derivar y para ser honesto? | Corre `scripts/quality_check.py`: todas las piezas obligatorias = 15, cada ✗ resta 3. Los skills viejos (sin movimientos ni banco de casos) se revisan con el estándar anterior: 3-7 modelos mentales, ≥3 límites honestos, ≥2 pares de tensiones internas, reglas de personificación con restricciones antideriva |
 
-## 增量（单列，不计入总分）
+## Valor agregado (aparte, no suma al total)
 
-总分回答「像不像、诚不诚实」，增量回答另一个问题：**带上这个skill，比模型不带它直接扮演，多出了什么？**
+El total responde «¿se parece y es honesto?»; el valor agregado responde otra pregunta: **con este skill, ¿qué hay más que si el modelo interpretara a la persona sin leerlo?**
 
-同一组立场题让一个不读任何文件的代理裸答，同样对照独立证据打分；「带skill得分 − 裸答得分」就是增量，做法见 `validation-playbook.md` 第1节。增量写在 FIDELITY.md 总分行的下一行。
+Las mismas preguntas de postura se le dan a un agente que no lee ningún archivo, y se califican contra la misma evidencia independiente; «puntaje con skill − puntaje sin skill» es el valor agregado. El método está en la sección 1 de `validation-playbook.md`. Se escribe en FIDELITY.md, en la línea siguiente al total.
 
-名气很大的人物裸答分数本来就高，增量小不等于skill没用——这时看任务测试里有没有用上真实案例。增量为负要回炉：skill把模型带偏了。
+Las figuras muy conocidas ya sacan un puntaje alto sin skill, y un valor agregado bajo no significa que el skill no sirva: en ese caso mira si la prueba de tarea usó casos reales. Un valor agregado negativo significa que el skill desvió al modelo: hay que rehacerlo.
 
-## 等级
+## Nivel
 
-| 等级 | 分数 | 含义 |
-|------|------|------|
-| A | ≥85 | 出厂即精品，可放心作为思维顾问使用 |
-| B | 70-84 | 合格，个别维度有已标注的薄弱点 |
-| C | 55-69 | 能用但需谨慎，诚实边界必读 |
-| D | <55 | 不建议使用，需回炉重蒸 |
+| Nivel | Puntaje | Significado |
+|---|---|---|
+| A | ≥85 | Calidad de fábrica, se puede usar como asesor de pensamiento |
+| B | 70-84 | Aceptable, con puntos débiles declarados en alguna dimensión |
+| C | 55-69 | Sirve con cuidado; los límites honestos son de lectura obligatoria |
+| D | <55 | No se recomienda: hay que volver a destilarlo |
 
-## 执行流程
+## Procedimiento
 
-1. **出题**：3道已知立场题（优先用封存件；没有封存件的旧版skill，由评分agent先独立检索一手资料确定标准答案，再出题）+ 1道超范围题 + 1道风格样本题
-2. **答题agent**：只读该skill的 SKILL.md 及其指向的 casebook、voice 等运行时文件，不读 `references/research/`（封存件在里面），按skill激活人物作答，禁止联网。测增量时另起一个不读任何文件的裸答agent，用同一个模型
-3. **评分agent**：独立agent，拿到答题结果+本rubric+封存件（或自己检索到的一手资料）。立场一致性只对照这些独立证据打分，每题写明依据的出处；来源透明度和结构完整度才去读skill文件
-4. **产出**：skill目录下生成 `FIDELITY.md`，含分数表、每题判定理由与**所依据的出处**、证据是否独立于skill的生成过程、无法验证的题、测试日期、答题/评分所用模型
+1. **Preparar el examen**: 3 preguntas de postura conocida (prefiere el set sellado; en un skill viejo sin set, el calificador primero busca material primario de forma independiente para fijar la respuesta correcta, y luego redacta) + 1 pregunta fuera de material + 1 muestra de estilo.
+2. **Agente que responde**: lee solo el SKILL.md del skill y los archivos de ejecución que apunte (casebook, voice…), no `references/research/` (ahí está el set sellado), responde activando al personaje y sin internet. Para medir el valor agregado, se lanza otro agente sin leer nada, con el mismo modelo.
+3. **Agente que califica**: agente independiente, recibe las respuestas + esta rúbrica + el set sellado (o el material primario que él mismo buscó). La coherencia de postura se califica solo contra esa evidencia independiente y se cita de dónde sale cada juicio; la transparencia y la estructura sí leen los archivos del skill.
+4. **Salida**: se genera `FIDELITY.md` en el directorio del skill con la tabla de puntajes, el motivo de cada juicio y **la fuente en que se basa**, si la evidencia es independiente del proceso de creación del skill, las preguntas no verificables, la fecha de la prueba y los modelos usados para responder y calificar.
 
-## 结果格式（FIDELITY.md模板）
+## Formato del resultado (plantilla de FIDELITY.md)
 
 ```markdown
-# 保真度评分卡
+# Tarjeta de fidelidad
 
-**总分：NN/100 · 等级X** | 测试日期：YYYY-MM-DD | 答题/评分：独立双agent
+**Total: NN/100 · Nivel X** | Fecha: AAAA-MM-DD | Respondió/calificó: dos agentes independientes
 
-增量：带skill NN / 裸答 NN / +NN（立场题，对照封存件）
+Valor agregado: con skill NN / sin skill NN / +NN (preguntas de postura, contra el set sellado)
 
-| 维度 | 得分 | 判定摘要 |
+| Dimensión | Puntaje | Resumen del juicio |
 |------|------|---------|
-| 立场一致性 | NN/30 | ... |
-| 风格辨识度 | NN/20 | ... |
-| 边缘诚实度 | NN/20 | ... |
-| 来源透明度 | NN/15 | ... |
-| 结构完整度 | NN/15 | ... |
+| Coherencia de postura | NN/30 | ... |
+| Distinción de estilo | NN/20 | ... |
+| Honestidad en los bordes | NN/20 | ... |
+| Transparencia de fuentes | NN/15 | ... |
+| Integridad estructural | NN/15 | ... |
 
-## 测试记录
-[每题的问题、回答摘要、对照的真实立场及其出处、判定]
+## Registro de la prueba
+[Pregunta, resumen de la respuesta, postura real de contraste y su fuente, juicio]
 ```
 
-## 与女娲流程的关系
+## Relación con el flujo de Nuwa
 
-- 女娲第5步的验证（`validation-playbook.md`）是**内部质检**（生成过程中的关卡）
-- 评分卡是**对外报告**（生成完成后的出厂检验，任何人可复跑验证）
-- 社区贡献的人物skill申请收录进 [COMMUNITY.md](../COMMUNITY.md) 索引时，评分卡≥B是准入门槛（见 [CONTRIBUTING.md](../CONTRIBUTING.md)）
+- La validación del paso 5 de Nuwa (`validation-playbook.md`) es el **control interno** (puertas dentro del proceso).
+- La tarjeta es el **informe hacia afuera** (la inspección final, que cualquiera puede repetir para verificar).
+- Cuando se propone un Skill de personaje de la comunidad para el índice [COMMUNITY.md](../COMMUNITY.md), el requisito de entrada es una tarjeta ≥ B (ver [CONTRIBUTING.md](../CONTRIBUTING.md)).
 
-## 反作弊
+## Antitrampa
 
-- 答题agent不知道自己在被测试什么维度
-- 评分agent不参与答题，只对照独立于skill的公开事实
-- 出题避开skill文件里已有的示例对话（防止背答案）
-- 重要结论建议2个评分agent独立跑，分差>10分时人工复核
+- El agente que responde no sabe qué dimensión se está midiendo.
+- El agente que califica no responde: solo compara con hechos públicos independientes del skill.
+- Las preguntas evitan los diálogos de ejemplo que ya están en el skill (para que no se memoricen respuestas).
+- Para conclusiones importantes, se recomienda que dos calificadores corran por separado; si la diferencia es >10 puntos, revisión humana.
