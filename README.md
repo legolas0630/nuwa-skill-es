@@ -12,7 +12,7 @@ Es la adaptación al español de [nuwa-skill](https://github.com/alchaincyf/nuwa
 |---|---|
 | `SKILL.md` | ✅ Traducido completo (flujo de 6 pasos, puente angosto, criterio, actualizar/mejorar, revisión de versión) |
 | `SKILL.zh-CN.md` | Original en chino, conservado |
-| `references/*.md` | ⏳ Pendiente: se traducen las que se usen de verdad |
+| `references/*.md` | ✅ Traducidas las 8 (extraction-framework, research-playbook, skill-template, validation-playbook, diagnose-playbook, special-cases, fidelity-scorecard, about-author) |
 | `scripts/`, `examples/` | Sin tocar (es código y datos) |
 
 ## Diferencias con el original

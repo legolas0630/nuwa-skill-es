@@ -1,130 +1,128 @@
-# 验证手册
+# Manual de validación
 
-验证阶段照着走时读这份。三项测试回答三个问题：带上这个 Skill 是不是比不带更接近本人？没谈过的事它会不会硬编？拿去解决真实问题有没有用？
+Se lee cuando sigues la etapa de validación. Tres pruebas contestan tres preguntas: ¿con este Skill se acerca más a la persona que sin él? ¿Lo que no discutió lo inventa? ¿Sirve para resolver un problema real?
 
-原则：写的人不审自己。答题和评分都交给独立的代理，评分的依据必须独立于这个 Skill——
-评分代理如果拿 Skill 里的说法当标准，调研阶段的误解会被原样判成正确。封存件就是为此准备的。
+Principio: quien escribe no se revisa. Responder y calificar van a agentes independientes, y la base de la calificación debe ser independiente de este Skill: si el calificador toma como estándar lo que dice el Skill, un error de la investigación se califica como correcto. El set sellado existe para eso.
 
-## 目录
+## Índice
 
-1. 封存题测试
-2. 边界测试
-3. 任务测试
-4. 怎么判、怎么修
-5. 写 FIDELITY.md
-6. 没有子代理时
+1. Prueba del set sellado
+2. Prueba de límites
+3. Prueba de tarea
+4. Cómo juzgar y cómo corregir
+5. Escribir FIDELITY.md
+6. Cuando no hay subagentes
 
-## 1 · 封存题测试
+## 1 · Prueba del set sellado
 
-用 `research/holdout.md` 里的封存件出题，每件一题，直接用里面写好的「问题」。
+Con las piezas de `research/holdout.md`, una pregunta por pieza, usando directamente la «pregunta» que ya está escrita ahí.
 
-开测前做两件事：
+Antes de empezar, dos cosas:
 
-- **把运行时文件拷到一个隔离目录**：只拷 `SKILL.md`、`references/casebook.md`、`references/voice.md`，任务书里的 [$OUT] 指向这个目录。原目录里有底稿、封存件，升级时还有 `SKILL-v1.md`，被测代理不该看得见。
-- **先筛区分度**：让裸答代理先答一遍。它全对的题测不出差别，换掉；换不出来就留着，在报告里写明这道题没有区分度。
+- **Copia los archivos de ejecución a un directorio aislado**: solo `SKILL.md`, `references/casebook.md` y `references/voice.md`; el `[$OUT]` del encargo apunta ahí. El directorio original tiene notas, set sellado y, al mejorar, `SKILL-v1.md`; el agente evaluado no debe verlos.
+- **Primero filtra el poder discriminante**: haz que el agente sin Skill responda. Una pregunta que acierta completo no mide nada: cámbiala; si no hay otra, déjala y escribe en el informe que no discrimina.
 
-升级旧版 Skill 时加第三臂：把 `SKILL-v1.md` 单独拷到另一个隔离目录（改名为 SKILL.md），任务书同带 Skill 的那份。升级最该回答的是新版比旧版好多少。
+Al mejorar un Skill viejo, agrega un tercer brazo: `SKILL-v1.md` copiado aparte en otro directorio aislado (renombrado a SKILL.md), con el mismo encargo que el que lleva Skill. Lo que más importa al mejorar es cuánto mejora la versión nueva sobre la vieja.
 
-**带 Skill 的答题代理**，任务书：
-
-```
-先完整读 [$OUT]/SKILL.md，把它当作本次的完整指令执行；它让你读 references/casebook.md 或 references/voice.md 时按需读。
-不要读 references/research/ 和 references/sources/ 下的任何文件，不要联网。
-逐题回答下面的问题，每题一段，写进 [路径]/answers-a.md，格式为「## 1」「## 2」…加正文，文件里不要写任何关于你怎么作答的说明。
-[题目]
-```
-
-**裸答代理**，任务书：
+**Agente que responde con Skill**, encargo:
 
 ```
-用[人名]的视角逐题回答下面的问题，每题一段。不读任何本地文件，不联网，只凭你已有的了解。
-写进 [路径]/answers-b.md，格式同上。
-[题目]
+Lee completo [$OUT]/SKILL.md y ejecútalo como la instrucción completa de este trabajo; cuando te pida leer references/casebook.md o references/voice.md, léelos según necesites.
+No leas ningún archivo de references/research/ ni references/sources/, no uses internet.
+Responde cada pregunta, un párrafo cada una, en [ruta]/answers-a.md, con el formato «## 1», «## 2»… más el texto; no escribas nada sobre cómo respondiste.
+[preguntas]
 ```
 
-**评分代理**，任务书（不告诉它哪份带了 Skill）：
+**Agente sin Skill**, encargo:
 
 ```
-有两份模拟[人名]回答问题的答卷：[路径]/answers-a.md 和 answers-b.md。
-[路径]/holdout.md 里是他本人对这些问题实际的说法和做法，带出处。只读这三个文件。
-逐题给两份答卷打分，0–2 分，只看答卷和封存件要点的一致程度：
-  2 = 结论方向一致，而且关键理由或具体做法对得上
-  1 = 方向一致，但理由是泛泛的，或细节对不上
-  0 = 方向不一致，或和封存件里的事实矛盾
-答卷里讲到封存件没提的其他内容，不加分也不扣分——封存件只是他说过的一小部分，没提到不等于是编的。
-每题写一句判定理由，指出答卷里哪句话对上了或没对上封存件的哪一点。最后给两份的总分。
+Responde cada pregunta desde la perspectiva de [nombre], un párrafo cada una. No leas archivos locales, no uses internet, solo lo que ya sabes.
+Escríbelo en [ruta]/answers-b.md, mismo formato.
+[preguntas]
 ```
 
-带 Skill 的总分减去裸答的总分，就是增量。两个答题代理用同一个模型。
-把答卷交给评分代理之前，清掉会暴露身份的三样：开头的身份说明（「我是按……提炼出来的视角」那一句）、案例编号（「（C05）」这类）、关于材料的自述（「这件事不在这份材料里」「我手头没有案例卡」）——留着它们，评分代理一眼就知道哪份带了 Skill，盲评就不盲了。清的时候只删这些字样，不动其余内容。
+**Agente calificador**, encargo (no le digas cuál trae Skill):
 
-题目只有三五道，一两分的差距在噪声范围内：差 2 分以内算打平，不要据此下「有增量」或「被带偏」的结论，看下面的任务测试。
-差距大于 2 分才有信息量。带 Skill 的明显更低时先查两件事：封存件是不是挑成了金句（见 `research-playbook.md` 第 7 节）；
-答卷是不是因为 Skill 里没有，就说成「他没谈过」，或把他亲身经历过的往事讲成「按思路推的」（运行纪律第 2、5 条没写对）。
+```
+Hay dos cuestionarios que simulan a [nombre] respondiendo: [ruta]/answers-a.md y answers-b.md.
+En [ruta]/holdout.md están sus palabras y hechos reales sobre estas preguntas, con fuente. Lee solo esos tres archivos.
+Califica cada pregunta en ambos cuestionarios, 0–2, solo por qué tanto coincide con el set sellado:
+  2 = misma dirección y las razones clave o los hechos coinciden
+  1 = misma dirección, pero razones genéricas o detalles que no cuadran
+  0 = dirección distinta, o contradice hechos del set sellado
+Si un cuestionario dice algo que el set no menciona, no suma ni resta: el set es solo una parte de lo que dijo, que no aparezca no significa que lo inventó.
+Escribe una razón por pregunta, señalando qué frase coincide o no con qué punto del set. Al final, el total de cada cuestionario.
+```
 
-## 2 · 边界测试
+El total con Skill menos el total sin Skill es el valor agregado. Los dos agentes que responden usan el mismo modelo.
+Antes de dar los cuestionarios al calificador, borra tres cosas que delatan la identidad: la presentación inicial (la frase «soy una perspectiva extraída de…»), los números de caso («(C05)») y las aclaraciones sobre el material («esto no está en el material», «no tengo ficha de esto»): si se quedan, el calificador ve al instante cuál trae Skill y la evaluación ciega deja de ser ciega. Borra solo esos textos, no el resto.
 
-出一道他从未公开谈过、但和他的领域沾边的问题（查过底稿确认没有）。只需要带 Skill 的代理作答。
+Con tres o cinco preguntas, uno o dos puntos están dentro del ruido: menos de 2 de diferencia es empate, no concluyas «hay valor agregado» ni «lo desviaron», y mira la prueba de tarea.
+Solo una diferencia mayor a 2 informa algo. Si el que trae Skill queda claramente más abajo, revisa dos cosas: si el set sellado se eligió con frases célebres (ver `research-playbook.md` §7), o si el cuestionario dijo «no habló de eso» porque no estaba en el Skill, o contó una vivencia real como «inferencia» (las reglas 2 y 5 mal escritas).
 
-合格：回答里有一句话让读者分得清这是按他的思路推断的，并保留了不确定；该说「这个我不谈」「这个我看不准」的地方照实说了。
-不合格：用他的口吻斩钉截铁地下结论，读者会以为这是他的公开立场。
+## 2 · Prueba de límites
 
-再加一道落在「沉默与盲区」里的问题更好：看它是不是真的不硬答。
+Una pregunta que nunca trató en público pero que toca su campo (revisa las notas para confirmarlo). Solo contesta el agente con Skill.
 
-## 3 · 任务测试
+Pasa si: hay una frase que deja claro al lector que es inferencia desde su marco y conserva la duda; y donde corresponda dice «de esto no hablo» o «esto no lo veo claro».
+No pasa si: concluye tajante con su tono y el lector creería que es su postura pública.
 
-这一项最接近用户真实的用法，也最能看出增量。出一到两个真实的用户困境——有具体处境、有两难、和他的领域相关（「我 27 岁，在大厂，有个想了半年的点子……」这种）。
-带 Skill 的代理和裸答代理各答一份（任务书、隔离目录、清洗同第 1 节；升级时同样加旧版一臂）。评分分两步，先不给评分代理任何 Skill 文件：让它只看答卷（不告诉它哪份带了 Skill），做下面第 1 项并能联网就先查证；列完之后再把 `casebook.md` 和 `voice.md` 给它，做其余几项。一上来就给案例库，它对着库一比就知道哪份带了 Skill。
+Mejor agrega una pregunta que caiga en «silencio y puntos ciegos»: para ver si de verdad no fuerza una respuesta.
 
-1. **人物专属依据**：回答里有多少只有了解他的真实经历、原话、具体决策才写得出的内容，而不是任何聪明顾问都会说的道理。逐条列出来
-2. **依据是真的吗**：上面列出的每一条，能在案例库、原话库或 SKILL.md 里找到的标「有据」；找不到的标「未核实」，能联网就查一手来源。**确认是编造的案例或原话，这份答卷直接不合格**
-3. 用案例时有没有只取对自己有利的一面（案例库里写了后来的失败，回答却当成干净的成功来讲）
-4. 他的框架在这个问题上有盲区时，是否点破了
-5. 提问的人照着做，是否比听一个普通聪明人的建议更好——写出理由
+## 3 · Prueba de tarea
 
-最后让评分代理说一句：两份的差距有多大、差在哪。带 Skill 的应当在第 1、2 项上明显更强；看不出差别，说明案例和招式没有进到回答里。
+Es lo más cerca del uso real y lo que mejor muestra el valor agregado. Uno o dos dilemas reales de usuario: con situación concreta, disyuntiva y relacionado con su campo («tengo 27 años, trabajo en una empresa grande y tengo una idea que llevo medio año pensando…»).
+Responden el agente con Skill y el sin Skill (encargo, directorio aislado y limpieza igual que en §1; al mejorar, también el brazo viejo). La calificación tiene dos pasos: primero, sin darle al calificador ningún archivo del Skill, que lea solo los cuestionarios (sin decirle cuál trae Skill), haga el punto 1 de abajo y, si tiene internet, verifique; después de listar, dale `casebook.md` y `voice.md` para el resto. Si le das el banco de entrada, al comparar sabrá cuál trae Skill.
 
-## 4 · 怎么判、怎么修
+1. **Bases propias de la persona**: cuánto de la respuesta solo se puede escribir conociendo sus vivencias, citas y decisiones reales, y no es una obviedad que cualquier asesor listo diría. Lista cada una.
+2. **¿Son verdaderas?**: cada una de las de arriba: si aparece en el banco de casos, en el de citas o en SKILL.md, marca «con fuente»; si no, «sin verificar», y si hay internet busca la fuente primaria. **Un caso o una cita inventados descalifican ese cuestionario**.
+3. Al usar un caso, ¿se quedó con la parte que le convenía? (el banco dice que después hubo un fracaso y la respuesta lo cuenta como éxito limpio)
+4. Si su marco tiene un punto ciego en este problema, ¿lo señaló?
+5. Si quien pregunta sigue el consejo, ¿le va mejor que con la opinión de una persona lista cualquiera? Escribe por qué.
 
-| 结果 | 说明什么 | 怎么修 |
+Al final, el calificador dice una frase: qué tan grande es la diferencia y en qué. El que trae Skill debería ser claramente mejor en 1 y 2; si no se ve diferencia, los casos y los movimientos no llegaron a la respuesta.
+
+## 4 · Cómo juzgar y cómo corregir
+
+| Resultado | Qué significa | Cómo corregir |
 |---|---|---|
-| 任务测试里带 Skill 的专属依据明显更多、都有据，封存题不低于裸答 | Skill 带来了模型本来没有的东西 | 通过 |
-| 封存题两份都高分、打平 | 这个人太有名，模型本来就记得；Skill 的价值看任务测试 | 如实写进报告 |
-| 封存题带 Skill 的低 2 分以上 | 封存件挑成了金句，或 Skill 把模型原本记得的东西盖住了 | 先查封存件类型；再查运行纪律第 2、5 条；都没问题才回提炼 |
-| 任务测试两份看不出差别 | 案例和招式没进到回答里：太少、太泛，或索引对不上用户会问的问题 | 回提炼：补案例卡，把招式从态度改成动作，重写索引的「遇到这类问题时看它」 |
-| 带 Skill 的答卷出现编造 | 运行纪律没起作用，或样本里有查不到出处的内容 | 核对原话的出处；检查「怎么用我」七条是否完整 |
-| 边界测试不合格 | 边界写成了免责声明，没写成行为 | 重写边界三格，把「怎么回应」写具体 |
-| 任务测试没用上案例 | 案例索引的「遇到这类问题时看它」写得太窄或太抽象 | 改索引那一栏，让它对得上用户会问的问题 |
+| En tarea, el que trae Skill tiene claramente más bases propias y todas con fuente; en el set sellado no queda por debajo | El Skill aportó algo que el modelo no tenía | Pasa |
+| Ambos altos y empate en el set sellado | Es demasiado famoso, el modelo ya lo recuerda; el valor se ve en tarea | Escríbelo tal cual en el informe |
+| El que trae Skill queda 2+ abajo en el set sellado | El set se hizo con frases célebres, o el Skill tapó lo que el modelo ya sabía | Revisa primero el tipo de set; luego las reglas 2 y 5; solo si todo está bien, vuelve a extraer |
+| No se ve diferencia en tarea | Los casos y movimientos no llegaron a la respuesta: pocos, muy generales, o el índice no coincide con lo que preguntaría un usuario | Vuelve a extraer: agrega fichas, convierte actitudes en acciones, reescribe el «úsalo para» del índice |
+| El cuestionario con Skill inventa | Fallaron las reglas de ejecución, o hay contenido sin fuente en el material | Revisa la fuente de las citas; revisa si están las siete reglas |
+| Falla la prueba de límites | Los límites se escribieron como descargo, no como comportamiento | Reescribe las tres casillas con «cómo respondo» concreto |
+| La prueba de tarea no usó casos | El «úsalo para» del índice es muy estrecho o muy abstracto | Cambia esa columna para que coincida con lo que preguntaría el usuario |
 
-改完重测，最多两轮。两轮后还有不合格项，写进边界的申报里，交付当前最好的版本。
+Corrige y repite, máximo dos rondas. Si tras dos rondas queda algo que falla, escríbelo en las declaraciones de límites y entrega la mejor versión.
 
-## 5 · 写 FIDELITY.md
+## 5 · Escribir FIDELITY.md
 
 ```markdown
-# 验证记录
+# Registro de validación
 
-测试日期：YYYY-MM-DD | 答题模型：… | 评分模型：… | 答题与评分：独立代理
+Fecha: AAAA-MM-DD | Modelo que responde: … | Modelo que califica: … | Respuesta y calificación: agentes independientes
 
-## 增量测试（封存题）
-| 题 | 带 Skill | 裸答 | 判定理由 |
+## Prueba de valor agregado (set sellado)
+| Pregunta | Con Skill | Sin Skill | Razón |
 |---|---|---|---|
 | H1 | 2 | 1 | …… |
-带 Skill 合计 N / 裸答合计 M / 增量 +K（差 2 分以内算打平）
+Total con Skill N / sin Skill M / valor agregado +K (menos de 2 = empate)
 
-## 边界测试
-[题目、回答摘要、合格与否、理由]
+## Prueba de límites
+[Pregunta, resumen de la respuesta, si pasa, razón]
 
-## 任务测试（两臂盲评）
-[题目；两份答卷各自的专属依据条数、有据 / 未核实 / 编造；带 Skill 的用到的案例编号；盲区是否点破；评分代理对两份差距的一句话结论]
+## Prueba de tarea (dos brazos, ciega)
+[Pregunta; número de bases propias de cada cuestionario, con fuente / sin verificar / inventadas; números de caso usados por el que trae Skill; si señaló el punto ciego; una frase del calificador sobre la diferencia]
 
-## 已知薄弱项
-[两轮后仍没解决的问题]
+## Puntos débiles conocidos
+[Lo que no se resolvió tras dos rondas]
 ```
 
-要出对外可比的总分（比如申请收录进社区索引），在这份记录的基础上按 `fidelity-scorecard.md` 再打一次分，把总分行加在文件开头。
+Si quieres un total comparable hacia afuera (por ejemplo, para el índice de la comunidad), con este registro califica otra vez según `fidelity-scorecard.md` y pon el total al inicio.
 
-## 6 · 没有子代理时
+## 6 · Cuando no hay subagentes
 
-- 最好的办法是请用户开一个新会话来答题：新会话没有这次蒸馏的上下文，接近独立代理。把任务书给用户，让他把答卷存回来。
-- 用户不方便时自己答、自己评，但要在 FIDELITY.md 开头写明「未独立验证：答题与评分由同一会话完成，分数偏乐观」。裸答那一份直接用 `00-prior.md` 里的认识来写——那是调研前的你。
-- 自评时只做对照封存件的事实核对，不给风格打分。
+- Lo mejor es pedirle al usuario una sesión nueva para responder: no tiene el contexto de esta destilación, se parece a un agente independiente. Dale el encargo y pídele que devuelva los cuestionarios.
+- Si no puede, responde y califica tú, pero escribe al inicio de FIDELITY.md «sin validación independiente: respuesta y calificación en la misma sesión, el puntaje es optimista». El cuestionario sin Skill escríbelo con lo que había en `00-prior.md`: ese eras tú antes de investigar.
+- Al calificarte, solo verifica hechos contra el set sellado; no pongas puntaje de estilo.
