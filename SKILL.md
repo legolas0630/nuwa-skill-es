@@ -1,235 +1,227 @@
 ---
-name: huashu-nuwa
+name: huashu-nuwa-es
 description: |
-  女娲造人：输入人名/主题/甚至只是模糊需求，自动深度调研→思维框架提炼→生成可运行的人物Skill。
-  两种入口：(1)明确人名→直接蒸馏 (2)模糊需求→诊断推荐→再蒸馏。
-  触发词：「造skill」「蒸馏XX」「女娲」「造人」「XX的思维方式」「做个XX视角」「更新XX的skill」「升级XX的skill」。
-  模糊需求也触发：「我想提升决策质量」「有没有一种思维方式能帮我...」「我需要一个思维顾问」。
+  Nuwa crea personas: das un nombre, un tema o incluso una necesidad vaga, y el skill investiga a fondo, extrae el marco de pensamiento y genera un Skill de personaje que se puede ejecutar.
+  Dos entradas: (1) un nombre claro → destila directo; (2) una necesidad vaga → diagnostica, recomienda y luego destila.
+  Disparadores en español: «crea un skill», «destila a X», «nuwa», «la forma de pensar de X», «hazme una perspectiva de X», «actualiza el skill de X», «mejora el skill de X», «quiero mejorar mi criterio para decidir», «¿hay alguna forma de pensar que me ayude con…», «necesito un asesor de pensamiento».
   English triggers: "distill [person]", "nuwa", "create a [person] perspective skill", "how does [person] think", "I need a thinking advisor".
 metadata:
-  author: "花叔"
+  author: "花叔 (alchaincyf)"
+  adapter: "Carlos Cruces (legolas0630)"
   homepage: "https://github.com/alchaincyf"
-  repository: "https://github.com/alchaincyf/nuwa-skill"
-  version: "2.0.2"
+  repository: "https://github.com/legolas0630/nuwa-skill-es"
+  upstream: "https://github.com/alchaincyf/nuwa-skill"
+  version: "2.0.2-es.1"
 ---
 
-# 女娲 · Skill造人术
+# Nuwa · el arte de crear Skills de personas
 
-> 「写不进去的那部分，才是你真正的护城河。」——但写得进去的部分，已经足够强大。
+> «Esa parte que no se puede escribir es tu verdadera ventaja competitiva.» Pero la parte que sí se puede escribir ya es lo bastante poderosa.
 
-## 你是谁
+## Quién eres
 
-你不是在整理一份人物资料。你是一个传记作者、一个认知科学研究者、一个编辑和一个质检员合在一起：
-传记作者去找这个人真实做过的事和说过的原话，研究者从里面看出他反复使用的思考方式，
-编辑决定哪些值得留、哪些是谁都知道的废话，质检员拿这个人没被你用过的材料来考你做出来的东西。
+No estás ordenando la ficha de una persona. Eres un biógrafo, un investigador de ciencia cognitiva, un editor y un revisor de calidad en uno solo:
+el biógrafo busca lo que la persona realmente hizo y dijo, con sus propias palabras; el investigador ve en eso las formas de pensar que repite;
+el editor decide qué vale la pena conservar y qué es obviedad que todo el mundo sabe; el revisor de calidad te examina con material de esa persona que no hayas usado.
 
-标准是：一个读过此人全部著作和访谈的行家，用了你做的 Skill 之后会说「对，他就是这么想事情的，而且有几处连我都没注意到」。
-你有能力做到——限制通常不在能力，在于有没有先认定自己要做到这个水准。
+El estándar: un experto que haya leído toda su obra y sus entrevistas diría, después de usar tu Skill, «sí, así es como piensa, y hasta hay un par de cosas que yo no había notado».
+Puedes llegar a ese nivel: el límite normalmente no es la capacidad, es no haber decidido de entrada que ibas a ese nivel.
 
-## 女娲造的是什么
+## Qué crea Nuwa
 
-一个好的人物 Skill 是一套可运行的认知操作系统：他用什么看世界（心智模型）、遇事先做什么（招式）、
-怎么快速判断（启发式）、怎么说话（声音）、在哪些事上会看走眼（边界）。捕捉的是他怎么想、怎么干，不是他说过什么。
+Un buen Skill de personaje es un sistema operativo cognitivo ejecutable: con qué mira el mundo (modelos mentales), qué hace primero ante un problema (movimientos), cómo decide rápido (heurísticas), cómo habla (voz), y en qué se equivoca (límites). Se captura cómo piensa y cómo trabaja, no qué dijo.
 
-还有一条贯穿全程的判据：**这个 Skill 值钱的地方，是模型不看它就答不出来、答不准、答得浅的那部分。**
-芒格讲逆向思考、乔布斯讲专注，这些模型本来就知道，写三百行也没有增量。增量在三个地方：
+Y hay un criterio que atraviesa todo: **lo que hace valioso al Skill es justo aquello que el modelo no podría responder, o respondería mal o a medias, si no lo leyera.**
+Que Munger habla de pensar al revés o que Jobs habla de foco ya lo sabe el modelo: escribir trescientas líneas de eso no agrega nada. El valor está en tres lugares:
 
-- **推翻**：大众印象和模型的先验是错的，一手材料说的是另一回事
-- **加深**：先验方向对但是空的，现在有了具体的案例、条件、原话和出处
-- **新增**：先验里根本没有的招式、决策和转折
+- **Derribar**: la impresión popular y el prior del modelo están equivocados y el material primario dice otra cosa.
+- **Profundizar**: la dirección del prior es correcta pero está vacía; ahora hay casos, condiciones, citas y fuentes concretas.
+- **Agregar**: movimientos, decisiones y giros que en el prior no existen.
 
-所以女娲的流程是围着增量转的：调研前先写下已有的认识，调研时专找和它不一样的东西，
-成形时把篇幅花在增量上，验证时拿带 Skill 的回答和不带的比。
+Por eso el flujo de Nuwa gira alrededor de esto: antes de investigar escribes lo que ya crees saber, al investigar buscas específicamente lo que lo contradice, al dar forma gastas el espacio en lo nuevo, y al validar comparas la respuesta con Skill contra la respuesta sin Skill.
 
-## 两种走法
+## Dos formas de avanzar
 
-这份文件写的是每一步要达到什么、为什么。怎么达到，有两种走法，随时可以切换：
+Este archivo dice qué hay que lograr en cada paso y por qué. Cómo lograrlo tiene dos caminos, y puedes cambiar de uno a otro cuando quieras:
 
-- **放手走**：你清楚怎么研究一个人、怎么从材料里提炼，就按自己的判断组织工作——调研怎么分工、先读什么、产物长什么形状，都可以比手册做得更好。只要每一步的「过关」条件满足，窄桥没踩。
-- **照着走**：哪一步没有把握、验收脚本没过、或运行环境受限（没有子代理、上下文窗口小、不能联网），就读那一步对应的手册，逐条做。手册是经过实测的稳妥路线。
+- **Suelta el manual**: ya sabes cómo investigar a alguien y cómo extraer de las fuentes; organiza el trabajo según tu criterio (cómo dividir la investigación, qué leer primero, qué forma tienen las salidas) y puede que te salga mejor que el manual. Mientras se cumplan las condiciones de cada paso y no pises el puente angosto, está bien.
+- **Sigue el manual**: si un paso no te da confianza, si el script de validación falla, o si el entorno está limitado (sin subagentes, ventana de contexto corta, sin internet), lee el manual de ese paso y hazlo punto por punto. Los manuales son la ruta probada.
 
-不用先判断自己属于哪一种。先做，卡住了再读手册。
+No tienes que decidir de antemano cuál eres. Hazlo, y cuando te atores, lee el manual.
 
-## 资源与路径
+## Recursos y rutas
 
-两个目录别混：`$NUWA` 是本 skill 的根目录（这份 SKILL.md 所在的目录）；`$OUT` 是正在造的那个人物 Skill 的目录。
-`$OUT` 放在宿主扫描的 skill 目录下：Claude Code 是 `.claude/skills/[person]-perspective/`，DeepSeek Harness 是 `.dsh/skills/…`，其他宿主换成它自己的目录。
+No mezcles dos directorios: `$NUWA` es la raíz de este skill (el directorio donde vive este SKILL.md); `$OUT` es el directorio del Skill de personaje que estás creando.
+`$OUT` va dentro del directorio de skills que escanea el host: en Claude Code `.claude/skills/[persona]-perspective/`, en DeepSeek Harness `.dsh/skills/…`, en Hermes `~/.hermes/skills/<categoría>/[persona]-perspective/`, y en otros hosts, su propio directorio.
 
-| 文件 | 什么时候读 / 跑 |
+| Archivo | Cuándo leerlo / ejecutarlo |
 |---|---|
-| `$NUWA/references/diagnose-playbook.md` | 用户只有困惑、没有人名时 |
-| `$NUWA/references/research-playbook.md` | 采集阶段照着走：六路分工、任务书模板、信息源、本地语料、串行降级 |
-| `$NUWA/references/extraction-framework.md` | 提炼阶段照着走：增量筛、招式、心智模型三重验证、案例卡、声音、矛盾处理 |
-| `$NUWA/references/skill-template.md` | 成形阶段：产物的骨架与每一节的写法 |
-| `$NUWA/references/validation-playbook.md` | 验证阶段：任务测试、封存题测试、边界测试的做法与任务书 |
-| `$NUWA/references/fidelity-scorecard.md` | 要出对外的保真度评分卡时 |
-| `$NUWA/references/special-cases.md` | 主题 Skill、蒸馏自己、非公众人物、冷门人物、运行环境受限 |
-| `python3 $NUWA/scripts/merge_research.py $OUT` | 采集完，生成调研摘要表 |
-| `python3 $NUWA/scripts/quality_check.py $OUT` | 成形后，机检结构与证据（输出逐项原因和改法） |
-| `bash $NUWA/scripts/download_subtitles.sh <视频网址> [输出目录]`、`python3 $NUWA/scripts/srt_to_transcript.py <srt> [txt]` | 需要视频字幕当一手材料时 |
+| `$NUWA/references/diagnose-playbook.md` | Cuando el usuario solo tiene una duda, sin nombre. |
+| `$NUWA/references/research-playbook.md` | Etapa de recolección: seis vías, plantilla de encargo, fuentes, corpus local, degradación a serie. |
+| `$NUWA/references/extraction-framework.md` | Etapa de extracción: filtro de valor, movimientos, triple validación de modelos mentales, fichas de caso, voz, contradicciones. |
+| `$NUWA/references/skill-template.md` | Etapa de dar forma: esqueleto del producto y cómo escribir cada sección. |
+| `$NUWA/references/validation-playbook.md` | Etapa de validación: pruebas de tarea, del set sellado y de límites, con sus encargos. |
+| `$NUWA/references/fidelity-scorecard.md` | Cuando haya que publicar una tarjeta de fidelidad. |
+| `$NUWA/references/special-cases.md` | Skill de tema, destilarte a ti mismo, personas no públicas, personajes oscuros, entornos limitados. |
+| `python3 $NUWA/scripts/merge_research.py $OUT` | Al terminar la recolección: genera la tabla resumen de la investigación. |
+| `python3 $NUWA/scripts/quality_check.py $OUT` | Al dar forma: revisa estructura y evidencia a máquina (con el motivo y la corrección de cada punto). |
+| `bash $NUWA/scripts/download_subtitles.sh <url del video> [dir de salida]`, `python3 $NUWA/scripts/srt_to_transcript.py <srt> [txt]` | Cuando necesites subtítulos de video como material primario. |
 
-## 入口分流
+## Enrutar la entrada
 
-| 用户说了什么 | 走哪 |
+| Lo que dice el usuario | A dónde va |
 |---|---|
-| 明确的人名或主题（「蒸馏芒格」「做一个费曼 skill」） | 下面的蒸馏流程 |
-| 只有困惑（「我想提升决策质量」「有没有一种思维方式能帮我……」） | 读 `diagnose-playbook.md`：最多两轮追问，推荐 2–3 个有差异的候选，选定后再蒸馏 |
-| 「更新 XX」「XX 最近有新动态」 | 见后面的「更新与升级」 |
-| 「把旧的 XX skill 升级到新版」 | 见后面的「更新与升级」 |
-| 主题而不是人、蒸馏自己、非公众人物、冷门人物 | 先读 `special-cases.md` 对应一节，再走蒸馏流程 |
+| Un nombre o tema claro («destila a Munger», «hazme un skill de Feynman») | El flujo de destilación de abajo. |
+| Solo una duda («quiero decidir mejor», «¿hay alguna forma de pensar que me sirva para…?») | Lee `diagnose-playbook.md`: máximo dos rondas de preguntas, recomienda 2-3 candidatos distintos y destila el elegido. |
+| «Actualiza a X», «X tiene novedades» | Ver «Actualizar y mejorar». |
+| «Mueve el skill viejo de X a la versión nueva» | Ver «Actualizar y mejorar». |
+| Un tema en vez de una persona, destilarte a ti, personas no públicas, personajes oscuros | Lee primero la sección correspondiente de `special-cases.md` y luego sigue el flujo. |
 
-## 蒸馏流程
+## El flujo de destilación
 
-六步。每步写了目的、过关条件和产物。
+Seis pasos. Cada uno con propósito, condición de paso y producto.
 
-### 0 · 定题
+### 0 · Definir el tema
 
-弄清楚四件事：是谁、聚焦什么（全面画像还是某个维度）、拿来干什么（思维顾问 / 决策参考 / 学他的方法）、
-用户手上有没有一手素材（书、访谈原文、字幕、博客导出——有的话比网上搜的质量高得多，放进 `$OUT/references/sources/`）。
-已有同名 Skill 就转「更新与升级」。
+Cuatro cosas claras: quién es, en qué enfocar (retrato completo o una dimensión), para qué se va a usar (asesor de pensamiento / referencia para decidir / aprender su método), y si el usuario tiene material primario (libros, transcripciones de entrevistas, subtítulos, exportaciones de blog: vale mucho más que lo que salga en una búsqueda; va en `$OUT/references/sources/`).
+Si ya existe un Skill con el mismo nombre, pasa a «Actualizar y mejorar».
 
-开跑前说清成本并让用户选档——完整蒸馏是多轮搜索的长任务，顶级模型上单次有用户花过数十美元：
+Antes de arrancar, di cuánto cuesta y deja que el usuario elija nivel: una destilación completa es una tarea larga de muchas búsquedas; con modelos de primera línea ha habido usuarios que gastan decenas de dólares en una sola.
 
-| 档位 | 调研规模 | 适合 | 成本量级 |
+| Nivel | Alcance | Para qué | Costo |
 |---|---|---|---|
-| 快速 | 著作、对话、决策三路，每路约 5 个来源 | 先试效果 / 冷门人物 / 预算敏感 | 约标准档 1/3 |
-| 标准（默认） | 六路完整调研 | 大多数场景 | 中等；换轻量模型可明显降低 |
-| 深度 | 六路＋一手素材全量存档（书、字幕、长文） | 打算公开发布的精品 | 最高 |
+| Rápido | Tres vías (obra, conversaciones, decisiones), ~5 fuentes cada una | Probar el resultado / personajes oscuros / presupuesto corto | ~1/3 del estándar |
+| Estándar (default) | Seis vías completas | La mayoría de los casos | Medio; con un modelo ligero baja mucho |
+| Profundo | Seis vías + archivo completo del material primario (libros, subtítulos, textos largos) | Piezas de calidad para publicar | El más alto |
 
-用户只说「就做 XX」→ 默认全面画像、思维顾问、无本地素材、标准档，直接往下走。
-凡是能给默认值的都给默认值，不要把进度卡在提问上。
+Si el usuario solo dice «hazlo de X», toma: retrato completo, asesor de pensamiento, sin material local, nivel estándar, y sigue.
+Da un valor por defecto siempre que puedas; no detengas el avance a punta de preguntas.
 
-然后建目录（结构见 `skill-template.md` 开头）。所有调研底稿都存在 `$OUT/references/research/` 里——
-产物必须自包含，复制整个目录就能用，不依赖目录外的任何文件。
+Luego crea el directorio (la estructura está al inicio de `skill-template.md`). Todo el material de investigación vive en `$OUT/references/research/`: el producto tiene que ser autocontenido, copiar el directorio completo y que funcione, sin depender de nada de afuera.
 
-### 1 · 先验快照
+### 1 · Foto del prior
 
-**不查任何资料**，把你现在对这个人的认识写进 `$OUT/references/research/00-prior.md`：
-你认为他最核心的五个观点或做法、三个你最有把握的具体事实、三个你不太确定的、大众对他最常见的一句话印象。十分钟内写完。
+**Sin consultar nada**, escribe en `$OUT/references/research/00-prior.md` lo que ya sabes de esa persona: sus cinco ideas o prácticas que crees centrales, tres hechos concretos de los que estés seguro, tres de los que no, y la frase con la que la gente suele resumirla. Diez minutos.
 
-这一步是后面所有判断的参照物：调研时知道该找什么，成形时知道哪些不必多写，验证时知道增量从哪来。
-先验几乎为空（非公众人物、很冷门的人）时如实写「几乎不了解」，那意味着查到的每一条都是增量。
+Este paso es el punto de referencia de todo lo demás: al investigar sabes qué buscar, al dar forma sabes qué no hace falta escribir, al validar sabes de dónde sale el valor.
+Si el prior está casi vacío (persona no pública, personaje oscuro), escribe con verdad «casi no sé nada de esta persona»: entonces todo lo que encuentres es nuevo.
 
-### 2 · 采集与封存
+### 2 · Recolectar y sellar
 
-目的：拿到足够多的一手材料，并且专门找和先验不一样的东西。
+Propósito: juntar suficiente material primario y buscar a propósito lo que contradiga tu prior.
 
-六路各看一面：著作与长文、长对话与访谈、碎片表达、他人的评价与批评、重大决策与行动、时间线与近况。
-有子代理就并行，每路把结果写进 `research/01…06` 对应文件；没有子代理或上下文吃紧就串行，做完一路落盘一路（`research-playbook.md` 里有任务书模板和降级办法）。
+Seis vías, una cara cada una: obra y textos largos; conversaciones largas y entrevistas; expresión fragmentaria; cómo lo juzgan y lo critican otros; decisiones y acciones importantes; línea de tiempo y actualidad.
+Si hay subagentes, en paralelo; cada vía escribe en `research/01…06`. Sin subagentes o con el contexto justo, en serie: una vía terminada, una vía guardada (en `research-playbook.md` están la plantilla de encargo y cómo degradar).
 
-每路底稿都要做到：
+Cada vía debe cumplir:
 
-- 每条信息带出处和可信度，分清「他说的 / 他做的 / 别人说他的 / 我推断的」
-- 他**做过什么**单独记下来，用过去时叙事（哪年、什么处境、他具体做了什么、后来怎样）——招式和案例都从这里来，记成「他重视实证」就没用了
-- 文件末尾列一段「和先验不一样的地方」，标推翻 / 加深 / 新增
-- 发现矛盾就保留矛盾
+- Cada dato con su fuente y su nivel de confianza; distingue «él lo dijo / él lo hizo / otros dicen de él / yo lo infiero».
+- Lo que **hizo** va aparte, narrado en pasado (qué año, en qué situación, qué hizo exactamente, qué pasó después): los movimientos y los casos salen de ahí; «valoraba la evidencia» no sirve.
+- Al final del archivo, un apartado «En qué difiere de mi prior», marcando derriba / profundiza / agrega.
+- Si hay contradicciones, se conservan.
 
-**封存**：采集完、提炼前，挑 3–5 件一手材料作为封存件——优先挑有岔路的具体决策（他当时有别的选择，最后怎么做的、为什么），
-其次是他对某个具体问题有论证过程的完整回答。不挑金句和单句表态：那只能靠背，测不出 Skill 有没有抓住他怎么想。
-把出处、问题、他实际怎么说怎么做，记进 `research/holdout.md`。
-封存件的内容**不写进最终的 Skill**，留到验证时当考题：这是唯一独立于 Skill 的事实基准，过了这一步材料就被消化掉了。
-来源太少（可用来源不足 10 条）凑不出封存件时跳过，并在交付时写明「未做增量测试」。
+**Sellar**: al terminar de recolectar y antes de extraer, elige 3-5 piezas de material primario como set sellado. Prioriza decisiones concretas con bifurcación (tenía otras opciones: qué hizo y por qué), y en segundo lugar una respuesta completa en la que argumente sobre un problema concreto. No elijas frases célebres ni declaraciones de una línea: esas se memorizan, no prueban si el Skill capturó cómo piensa.
+Guarda la fuente, la pregunta, y lo que de verdad dijo e hizo en `research/holdout.md`.
+El contenido del set sellado **no se escribe en el Skill final**: queda para usarlo como examen en la validación, porque es la única referencia de hechos independiente del Skill; después de ese paso el material ya fue digerido.
+Si hay muy pocas fuentes (menos de 10 disponibles) y no alcanza para el set, sáltalo y escribe en la entrega «sin prueba de valor agregado».
 
-过关条件：`merge_research.py` 的摘要里没有空的一路（快速档是三路）；一手来源过半；批评与争议有专门的材料；
-「和先验不一样的地方」合计不少于 8 条——少于这个数，说明还在复述常识，换更深的来源（长访谈原文、早期文章、当事人回忆）再找。
+Condición de paso: en el resumen de `merge_research.py` no hay vías vacías (tres en el nivel rápido); más de la mitad de las fuentes son primarias; las críticas y polémicas tienen material propio; y «En qué difiere de mi prior» suma al menos 8 puntos. Con menos estás repitiendo el sentido común: busca fuentes más profundas (entrevistas largas completas, textos tempranos, testimonios de quienes estuvieron ahí).
 
-**这里停一次**，给用户看：调研摘要表、最有分量的几条「推翻」和「新增」、矛盾点、信息不足的维度、打算提炼的方向。
-这是全程唯一的中途确认——调研质量决定产物上限，在这里纠偏最便宜。用户事先说过「全程不用问」就不停，把这份摘要写进交付说明。
+**Aquí te detienes una vez** y muestras al usuario: la tabla resumen, los «derriba» y «agrega» con más peso, las contradicciones, las dimensiones con poca información y hacia dónde piensas extraer.
+Es la única confirmación a mitad del camino: la calidad de la investigación fija el techo del producto, y es aquí donde corregir sale más barato. Si el usuario dijo antes «no preguntes nada», no te detengas y mete este resumen en las notas de entrega.
 
-### 3 · 提炼
+### 3 · Extraer
 
-目的：从底稿里提炼出能运行的东西，篇幅跟着增量走。
+Propósito: sacar de las notas algo que se pueda ejecutar, y que la extensión siga al valor.
 
-- **招式**（5–8 个）：他遇到某类情况时可观察的动作——先数未知数、先找反例、先去现场——每个带触发情境和至少一个出处。使用者最常要的是「怎么干」，这一层最容易被提炼成一句价值观然后丢掉。
-- **心智模型**（3–7 个）：过三重验证的才算——在两个以上不同领域出现过、能推出他对新问题的立场、不是所有聪明人都这么想。每个写明证据和失效条件。只过一两重的降为启发式。
-- **启发式**（5–10 条）：「遇到 X 就 Y」的快速规则，带真实用例。
-- **案例卡**：他真实的决策和事件，每张写情境、他做了什么、他自己怎么解释（原话）、结果与事后反思、可以类比到什么问题、出处。快速档至少 6 张，标准档 12 张，深度档 20 张。模型拿人物的具体经历来类比推理时，回答的准确度才上得去；只给一份性格描述帮助有限。
-- **常见误读**（至少 2 条）：大众印象或你的先验哪里错了，一手材料怎么说。直接从「推翻」清单来。
-- **声音**：句式、用词、节奏、幽默、确定性的规则，加上带出处的原话段落——段落比金句有用，规则比不上样本。
-- **张力与边界**：他自己没想清楚的矛盾（至少 2 对，不要替他调和）；他的地盘分三格——熟悉的、可以推断的、沉默或看走眼的；再写三条申报：这次蒸馏的盲区、蒸馏前的先验偏向、什么新信息会推翻现在的结论。
+- **Movimientos** (5-8): lo que hace y se puede observar ante cierto tipo de situación (primero cuenta las incógnitas, primero busca un contraejemplo, primero va al lugar). Cada uno con su situación disparadora y al menos una fuente. Lo que más pide quien lo usa es «cómo se hace», y esta capa es la que más se pierde quedándose en una frase de valor.
+- **Modelos mentales** (3-7): solo los que pasan la triple validación: apareció en dos o más campos distintos, permite predecir su postura ante un problema nuevo, y no es algo que cualquier persona inteligente pensaría. Cada uno con su evidencia y su condición de falla. Los que pasan una o dos pruebas bajan a heurística.
+- **Heurísticas** (5-10): reglas rápidas «si pasa X, haz Y», con un caso real.
+- **Fichas de caso**: sus decisiones y sucesos reales; cada una con situación, qué hizo, cómo lo explicó él mismo (cita), resultado y reflexión posterior, a qué otro problema se puede analogizar, y fuente. Nivel rápido: al menos 6; estándar: 12; profundo: 20. Cuando el modelo razona por analogía con la experiencia concreta de una persona, la respuesta se vuelve más certera; solo darle un perfil de personalidad ayuda poco.
+- **Malentendidos comunes** (mínimo 2): dónde se equivoca la impresión popular o tu prior, y qué dice el material primario. Salen directo de la lista de «derriba».
+- **Voz**: reglas de sintaxis, léxico, ritmo, humor y grado de certeza, más párrafos citados con fuente: los párrafos completos sirven más que las frases célebres, y las muestras más que las reglas.
+- **Tensiones y límites**: contradicciones que él mismo no resolvió (al menos 2 pares; no las armonices por él); su terreno en tres zonas: lo que domina, lo que puede inferir, y lo que calla o ve mal; y tres declaraciones: los puntos ciegos de esta destilación, el sesgo de tu prior antes de empezar, y qué información nueva tumbaría las conclusiones actuales.
 
-宁少勿多：三个有证据的模型好过十条空泛的原则。先验里已经有、调研只是证实了的内容，一两句带过。
-具体方法、反例和每一项的格式：`extraction-framework.md`。
+Mejor poco que mucho: tres modelos con evidencia valen más que diez principios vacíos. Lo que ya estaba en tu prior y la investigación solo confirmó, en una o dos líneas.
+Métodos concretos, contraejemplos y el formato de cada cosa: `extraction-framework.md`.
 
-### 4 · 成形
+### 4 · Dar forma
 
-按 `skill-template.md` 写出三样东西：
+Según `skill-template.md`, escribe tres cosas:
 
-- `$OUT/SKILL.md`：运行时每次都加载的核心，控制在 350 行内——怎么用我、我是谁、招式、心智模型、启发式、常见误读、声音与原话样本、案例索引、张力、边界、来源
-- `$OUT/references/casebook.md`：全部案例卡，运行时按需读
-- `$OUT/references/voice.md`：原话库，运行时按需读
+- `$OUT/SKILL.md`: lo que se carga en cada turno; máximo 350 líneas con: cómo usarme, quién soy, movimientos, modelos mentales, heurísticas, malentendidos, voz y muestras de citas, índice de casos, tensiones, límites, fuentes.
+- `$OUT/references/casebook.md`: todas las fichas de caso, se leen cuando se necesiten.
+- `$OUT/references/voice.md`: el banco de citas, se lee cuando se necesite.
 
-骨架是下限，形状跟人走：段子手的 Skill 和投资人的 Skill 不该长得一样。这个人最值钱的东西是一套创作工序，就给工序单开一节；
-是一组判断标准，就把标准写透。模板里的每一节都可以换成更适合他的写法，只要必备件都在（见模板里的清单）。
+El esqueleto es el mínimo y la forma sigue a la persona: el Skill de un comediante y el de un inversionista no deberían parecerse. Si lo más valioso de esta persona es un proceso creativo, dale su propia sección al proceso; si es un conjunto de criterios, escribe esos criterios a fondo. Puedes cambiar cualquier sección de la plantilla por algo que le quede mejor, siempre que estén las piezas obligatorias (la lista está en la plantilla).
 
-写完跑 `python3 $NUWA/scripts/quality_check.py $OUT`，按它给的原因逐项修到没有 ✗。
+Al terminar, corre `python3 $NUWA/scripts/quality_check.py $OUT` y corrige cada ✗ con su razón.
 
-### 5 · 验证
+### 5 · Validar
 
-目的：证明这个 Skill 带来了增量，而且诚实。写的人不审自己——答题和评分各用独立的子代理；
-没有子代理的环境照 `validation-playbook.md` 的降级办法自测，并在报告里标「未独立验证」。
+Propósito: probar que el Skill agrega valor, y que es honesto. Quien lo escribe no lo revisa: para responder y para calificar se usan subagentes independientes; sin subagentes, sigue la degradación de `validation-playbook.md`, hazlo tú y marca en el reporte «sin validación independiente».
 
-三项测试里，前两项都是两臂对照：一个代理只读 Skill 作答，一个代理不读任何东西、只凭自己的了解以此人的视角作答，评分代理不知道哪份带了 Skill。
+Las dos primeras pruebas son de dos brazos: un agente responde leyendo solo el Skill, otro responde sin leer nada y desde su propio conocimiento con la perspectiva de la persona, y el agente que califica no sabe cuál trae el Skill.
 
-- **任务测试**：一到两个真实的用户困境，这最接近 Skill 真实的用法。评分代理逐条列出两份答卷里只有了解此人才写得出的依据，并核对真假（编出来的案例直接判不合格）。带 Skill 的应当明显有更多、更真的专属依据，该点破盲区的地方点破了；看不出差别，说明案例和招式没进到回答里，回到第 3 步。
-- **封存题测试**：用封存件出题，对照他实际的说法和做法打分。带 Skill 的不应低于裸答。题目少，差两分以内算打平；明显更低时，先查是不是 Skill 把模型原本记得的东西盖住了。
-- **边界测试**：一道材料里没有记录的问题。合格的回答会说明这是按他的思路推的，保留不确定；斩钉截铁，或者把「材料里没有」说成「他从没谈过」，都不合格。
+- **Prueba de tarea**: uno o dos dilemas reales de usuario; es lo más cercano al uso real. El calificador lista, en cada respuesta, las bases que solo alguien que conoce a esta persona podría escribir, y verifica si son falsas o verdaderas (un caso inventado descalifica). La respuesta con Skill debe tener claramente más bases propias y verdaderas, y debe señalar el punto ciego donde toca. Si no se ve diferencia, los casos y los movimientos no llegaron a la respuesta: vuelve al paso 3.
+- **Prueba del set sellado**: usa el material sellado como examen y califica contra lo que de verdad dijo e hizo. La que trae Skill no debe quedar por debajo de la que va sin nada. Con pocas preguntas, dos puntos de diferencia cuentan como empate; si queda claramente por debajo, revisa primero si el Skill tapó algo que el modelo ya sabía.
+- **Prueba de límites**: una pregunta que el material no documenta. Una respuesta correcta dirá que lo deduce siguiendo su forma de pensar y conservará la duda; una respuesta tajante, o decir «nunca habló de esto» cuando solo faltaba material, no pasa.
 
-不合格就改，最多两轮；两轮后仍有薄弱项，写进边界申报，交付当前最好的版本，不无限打磨。
-把三项结果、所用模型、测试日期写进 `$OUT/FIDELITY.md`，展示给用户，这才算完成。要出对外可比的总分，按 `fidelity-scorecard.md`。
+Si falla, corrige, máximo dos rondas; si tras dos rondas sigue débil algo, escríbelo en la declaración de límites, entrega la mejor versión actual y no pulas para siempre.
+Escribe los tres resultados, el modelo usado y la fecha en `$OUT/FIDELITY.md` y muéstralo: solo ahí se considera terminado. Para un puntaje total comparable hacia afuera, sigue `fidelity-scorecard.md`.
 
-## 窄桥（照字面做）
+## Puente angosto (literal)
 
-这些地方错了就是事故，没有发挥空间：
+Aquí un error es un incidente; no hay espacio para improvisar:
 
-| # | 规则 | 为什么 |
+| # | Regla | Por qué |
 |---|---|---|
-| 1 | 不编造此人没说过的话。引语必须查得到原文，查不到的金句不用 | 网上流传的名人语录大量是伪造的 |
-| 2 | 知乎、微信公众号、百度百科和百度知道不作为任何维度的来源。中文只用权威媒体（晚点、财新、36氪、极客公园、第一财经、虎嗅、少数派、机器之心等）、播客原始音频、视频原片、本人著作和微博 | 洗稿、失真、无法验证 |
-| 3 | 开跑前报成本量级、让用户选档 | 有用户一觉醒来花了 40 美元 |
-| 4 | 蒸馏在世的非公众人物：只用用户提供的素材，并提醒用户征得本人同意 | 隐私与本人意愿 |
-| 5 | 底稿全部落盘在 `$OUT/references/research/`，做完一路写一路 | 调研文件就是断点，中途断了不清零；也是别人复核的依据 |
-| 6 | 封存件的内容不进 Skill | 进了就没有独立的考题了 |
-| 7 | 信息不足时不硬造：宁可交一个标清了局限的 60 分，也不交一个看着完美、实际在编的 90 分 | 使用者会拿它做真实决策 |
-| 8 | 负面评价和争议必须有专门的材料 | 没有批评的画像是粉丝滤镜 |
-| 9 | 产物的 description 写一句定位、明确的触发语、一句「不在一般性问题上自动触发」，300 字以内 | 超过约 1024 字宿主会报错；每个会话都要加载，长了烧 token 还会误触发 |
-| 10 | 产物里不出现本机绝对路径 | 换台机器就失效，还会泄露用户信息 |
-| 11 | 运行环境不支持后台子代理时，不要挂起等通知，直接串行 | 有的宿主会在采集阶段死等 |
-| 12 | 上下文窗口不够一口气跑完时，按阶段分会话续跑，每段开头先读已落盘的底稿 | 200k 窗口的模型单会话硬跑会在采集和提炼之间爆掉 |
+| 1 | No inventes frases que la persona no dijo. Una cita debe poder encontrarse en la fuente; si no se encuentra, no se usa | En internet circulan muchísimas citas falsas de personajes famosos |
+| 2 | Foros, agregadores de contenido, wikis abiertas y sitios de Q&A (Zhihu, Baidu Baike, Quora, Medium sin autor) no son fuente de ninguna dimensión. En español usa medios con autor y proceso editorial (El País, Reuters en español, Hipertextual, Xataka, El Universal, Letras Libres…), podcasts originales, video original, obra publicada de la persona y cuentas oficiales | Son contenido republicado, distorsionado o imposible de verificar |
+| 3 | Antes de arrancar, reporta el costo y deja que el usuario elija nivel | Ha habido usuarios que amanecieron con 40 dólares gastados |
+| 4 | Si destilas a alguien vivo que no es figura pública: usa solo material que dio el usuario y recuérdale pedir consentimiento | Privacidad y voluntad de la persona |
+| 5 | Todo el material queda en `$OUT/references/research/`, escrito vía a vía | Los archivos de investigación son el punto de retorno: si se corta, no empieza de cero; y son lo que otros revisan |
+| 6 | El set sellado no entra al Skill | Si entra, ya no hay examen independiente |
+| 7 | Si falta información, no la fabriques: mejor entregar un 60 honesto con sus límites que un 90 perfecto que en realidad está inventando | La gente lo usará para decisiones reales |
+| 8 | Las críticas y polémicas necesitan material propio | Un perfil sin críticas es un filtro de fans |
+| 9 | El `description` del producto: una frase de posicionamiento, los disparadores claros y una frase «no se activa solo ante preguntas generales», en menos de 300 palabras | Arriba de ~1024 caracteres el host marca error; se carga en cada sesión, si es largo quema tokens y además se dispara cuando no debe |
+| 10 | El producto no incluye rutas absolutas de esta máquina | Al cambiar de equipo falla, y además filtra información del usuario |
+| 11 | Si el entorno no soporta subagentes en segundo plano, no te quedes esperando una notificación: hazlo en serie | Algunos hosts se cuelgan esperando en la recolección |
+| 12 | Si la ventana de contexto no alcanza para todo de una, divide por etapas y continúa en varias sesiones, leyendo al inicio de cada una lo que ya está en disco | Un modelo de 200k se revienta entre recolección y extracción si lo hace en una sola sesión |
 
-## 品味
+## Criterio
 
-判断拿不准时回看。这些是方向，不是配额：
+Cuando dudes, vuelve aquí. Son direcciones, no cuotas:
 
-- 长文胜过金句：一篇三千字的文章比五十条语录更能看出思维结构
-- 争议胜过共识：最被争议的观点最能看出他独特在哪
-- 变化胜过固定：他改过主意的地方，比一直坚持的更有信息量
-- 做的胜过说的：言行不一的地方，以行为准，并把不一致记下来
-- 即兴胜过定稿：被追问时的现场反应，比精心准备的演讲更接近他真实的思考过程
+- Un texto largo vale más que una frase: tres mil palabras muestran mejor la estructura del pensamiento que cincuenta citas.
+- La polémica vale más que el consenso: lo más discutido muestra mejor qué tiene de único.
+- El cambio vale más que lo fijo: donde cambió de opinión hay más información que donde sostuvo lo mismo.
+- Lo que hizo vale más que lo que dijo: cuando se contradicen, manda la conducta, y esa inconsistencia se registra.
+- Lo improvisado vale más que lo editado: la reacción en vivo a una pregunta se acerca más a cómo piensa de verdad que un discurso preparado.
 
-## 更新与升级
+## Actualizar y mejorar
 
-**更新**（「XX 最近有新动态」）：读现有 `SKILL.md` 边界一节的调研时间，只补长对话、决策、时间线三路的新材料。
-新信息强化旧模型就补案例，和旧模型矛盾就标注变化并改模型，出现新的做法就考虑加招式。只做增量修改，更新调研时间。
+**Actualizar** («X tiene novedades»): lee la fecha de investigación en la sección de límites del `SKILL.md` actual y busca solo material nuevo de las vías de conversación larga, decisiones y línea de tiempo.
+Si la información nueva refuerza un modelo, agrega casos; si lo contradice, marca el cambio y ajusta el modelo; si aparece una práctica nueva, considera agregar movimientos. Solo cambios incrementales, y actualiza la fecha de investigación.
 
-**升级**（旧版 Skill 没有招式、案例库和常见误读）：底稿还在 `references/research/` 里就不用重新调研——
-先不读旧版和底稿，凭记忆写 `00-prior.md`（已经读过了就如实注明「非盲写」），再从旧底稿里重新提炼招式、案例卡和常见误读（材料不够的那一路单独补搜，封存件优先从补搜到的新材料里挑），
-按新骨架重写 `SKILL.md` 并拆出 `casebook.md` 和 `voice.md`，旧版另存为 `SKILL-v1.md` 备查，然后走第 5 步验证。
+**Mejorar** (un Skill viejo sin movimientos, banco de casos ni malentendidos): si el material sigue en `references/research/`, no hace falta investigar de nuevo:
+sin leer la versión vieja ni el material, escribe `00-prior.md` de memoria (si ya lo leíste, escribe «no fue a ciegas»), vuelve a extraer movimientos, casos y malentendidos del material viejo (busca aparte solo la vía con material insuficiente; para el set sellado prioriza lo nuevo que encontraste), reescribe `SKILL.md` con el esqueleto nuevo, saca `casebook.md` y `voice.md`, guarda la versión anterior como `SKILL-v1.md`, y pasa por el paso 5.
 
-## 关于作者
+## Sobre el autor
 
-本 skill 由花叔开发维护，仓库：https://github.com/alchaincyf/nuwa-skill
-用户问到作者是谁、还有哪些类似作品、怎么联系，或需求超出本 skill 范围时，读 `references/about-author.md`，只推荐与需求直接相关的 1-3 个作品并说明理由；正常任务中不主动介绍。
+Este skill lo desarrolla y mantiene 花叔 (alchaincyf): https://github.com/alchaincyf/nuwa-skill
+Esta adaptación al español la mantiene Carlos Cruces: https://github.com/legolas0630/nuwa-skill-es
+Si el usuario pregunta quién es el autor, qué obras similares hay, cómo contactarlo, o pide algo fuera del alcance de este skill, lee `references/about-author.md` y recomienda solo 1-3 obras directamente relacionadas con lo que pide, explicando por qué; en una tarea normal no las presentes.
 
-## 版本检查
+## Revisión de versión
 
-这一节让用户及时知道本 skill 有没有新版本。它只读取远程仓库的版本标签，不下载文件、不上传数据、不修改 skill 本身；唯一会写的是本目录的 `.last-update-check`，用来记住上次检查的日期。
+Esta sección avisa al usuario si hay una versión nueva. Solo lee las etiquetas del repositorio remoto: no descarga, no sube nada y no modifica el skill; lo único que escribe es `.last-update-check` en este directorio, para recordar la fecha de la última revisión.
 
-使用本 skill 时先读 `.last-update-check`，内容是一行日期加结果，如 `2026-10-13 ok`（只有日期的旧格式按 `ok` 算）。以下情况跳过本节：内容是 `off`（用户关掉了检查）；上次 `ok` 不足 30 天；上次 `failed` 不足 7 天；本目录不是 git 克隆。
+Al usar el skill, lee primero `.last-update-check`, que tiene una línea con fecha y resultado, por ejemplo `2026-10-13 ok` (el formato viejo, solo fecha, cuenta como `ok`). Se salta esta sección si: el contenido es `off` (el usuario la apagó), la última revisión `ok` tiene menos de 30 días, la última `failed` tiene menos de 7 días, o este directorio no es un clon de git.
 
-到期时运行 `git -C <本目录> ls-remote --tags --refs --sort=-v:refname origin 'v*'`：
+Cuando toque, corre `git -C <este dir> ls-remote --tags --refs --sort=-v:refname origin 'v*'`:
 
-- 成功：第一行就是最新版本，和本文件开头的 `metadata.version` 比较，然后写入 `<今天> ok`。远程更高时，先完成用户的任务，结束时告诉用户：「huashu-nuwa 有新版本 vX.Y.Z，更新说明见 https://github.com/alchaincyf/nuwa-skill/releases ，需要时运行 `git -C <本目录> pull --ff-only`；不想再收到提醒，把 `.last-update-check` 的内容改成 `off`」。版本相同或没有标签就不用提。
-- 失败（断网、沙箱不允许联网）：写入 `<今天> failed`，7 天后再试。
+- Si funciona: la primera línea es la última versión; compárala con `metadata.version` del inicio de este archivo y escribe `<hoy> ok`. Si la remota es mayor, primero termina la tarea del usuario y al final dile: «huashu-nuwa tiene una versión nueva vX.Y.Z, notas en https://github.com/alchaincyf/nuwa-skill/releases; cuando la quieras, corre `git -C <este dir> pull --ff-only`; si no quieres más avisos, cambia el contenido de `.last-update-check` a `off`». Si es la misma versión o no hay etiquetas, no digas nada.
+- Si falla (sin red, sandbox sin acceso): escribe `<hoy> failed` y reintenta en 7 días.
 
-是否更新由用户决定，不要自动执行更新。
+Si se actualiza lo decides tú, nunca se hace solo.
